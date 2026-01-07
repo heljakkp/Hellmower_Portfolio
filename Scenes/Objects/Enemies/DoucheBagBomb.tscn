@@ -1,0 +1,299 @@
+[gd_scene load_steps=19 format=3 uid="uid://d1f5hmiv4kb6g"]
+
+[ext_resource type="Script" uid="uid://brqrfvtnwlhx8" path="res://Code/Objects/Enemies/DoucheBagBomb.cs" id="1_g22qr"]
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="2_suw2x"]
+[ext_resource type="Texture2D" uid="uid://c3olm61fbionr" path="res://Art/Effects/explosion-Sheet.png" id="3_suw2x"]
+[ext_resource type="Texture2D" uid="uid://cwvhwlphkfyav" path="res://Art/Enemies/bomber_bomb_anim.png" id="4_g22qr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g22qr"]
+radius = 14.5774
+
+[sub_resource type="Animation" id="Animation_my1gv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hitbox/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ExplosionSprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BodyCollider:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_g22qr"]
+resource_name = "explode"
+step = 0.0666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplosionSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.133333, 0.2, 0.266667, 0.333333, 0.4, 0.466667, 0.533333, 0.6, 0.666667, 0.733333, 0.8, 0.866667, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ExplosionSprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DamageComponent/DamageArea:monitoring")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.466667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DamageComponent/DamageArea:monitorable")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.466667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DamageComponent/DamageArea/DamageCollider:polygon")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.333333, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [PackedVector2Array(-23, 3, 1, -24, 26, 2, -1, 29), PackedVector2Array(-35, 2, -20, -33, 26, -25, 32, 10, 30, 36, -6, 48, -26, 27), PackedVector2Array(-26, 9, -22, -14, -14, -27, -5, -24, 11, -21, 26, -9, 34, 3, 24, 14, 14, 36, -4, 28, -17, 26), PackedVector2Array(-9, -1, 6, -10, 17, 7, 11, 19, -5, 18)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BodyCollider:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Deactivate"
+}]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Hitbox/CollisionShape2D:disabled")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AnimatedSprite2D:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ceorl"]
+_data = {
+&"RESET": SubResource("Animation_my1gv"),
+&"explode": SubResource("Animation_g22qr")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_my1gv"]
+atlas = ExtResource("4_g22qr")
+region = Rect2(0, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceorl"]
+atlas = ExtResource("4_g22qr")
+region = Rect2(31, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87xx6"]
+atlas = ExtResource("4_g22qr")
+region = Rect2(62, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m72u"]
+atlas = ExtResource("4_g22qr")
+region = Rect2(93, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7qqr"]
+atlas = ExtResource("4_g22qr")
+region = Rect2(124, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rvsy"]
+atlas = ExtResource("4_g22qr")
+region = Rect2(155, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4gtt"]
+atlas = ExtResource("4_g22qr")
+region = Rect2(186, 0, 31, 31)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lncgo"]
+atlas = ExtResource("4_g22qr")
+region = Rect2(217, 0, 31, 31)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1uout"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_my1gv")
+}],
+"loop": false,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_my1gv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ceorl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87xx6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m72u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7qqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rvsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4gtt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lncgo")
+}],
+"loop": true,
+"name": &"dropping",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_my1gv"]
+radius = 19.0848
+
+[node name="DoucheBagBomb" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_g22qr")
+DropSpeedModifier = 0.05
+
+[node name="Hitbox" type="Area2D" parent="." groups=["Hitbox"]]
+collision_layer = 32
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0.5, -0.5)
+shape = SubResource("CircleShape2D_g22qr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ceorl")
+}
+
+[node name="ExplosionSprite" type="Sprite2D" parent="."]
+visible = false
+scale = Vector2(3.84, 3.84)
+texture = ExtResource("3_suw2x")
+hframes = 15
+
+[node name="DamageComponent" parent="." instance=ExtResource("2_suw2x")]
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 96
+collision_mask = 11
+
+[node name="DamageCollider" parent="DamageComponent/DamageArea" index="0"]
+polygon = PackedVector2Array(-14, 3, 0, -13, 15, 2, 0, 12)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1uout")
+autoplay = "default"
+
+[node name="BodyCollider" type="CollisionShape2D" parent="."]
+scale = Vector2(0.84, 0.84)
+shape = SubResource("CircleShape2D_my1gv")
+
+[editable path="DamageComponent"]

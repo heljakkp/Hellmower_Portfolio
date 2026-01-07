@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://bx0att7mdlb11"]
+
+[ext_resource type="PackedScene" uid="uid://dhbj7hv2peip8" path="res://Scenes/UI/Menu.tscn" id="1_4337u"]
+[ext_resource type="Script" uid="uid://b0sdkkfukjfp1" path="res://Code/UI/MenuPause.cs" id="2_2a204"]
+
+[node name="MenuPause" node_paths=PackedStringArray("_btnContinue", "_btnRetry", "_btnOptions", "_btnMainMenu", "_btnQuit") instance=ExtResource("1_4337u")]
+script = ExtResource("2_2a204")
+_btnContinue = NodePath("MarginContainer/VBoxContainer/ButtonBackToGame")
+_btnRetry = NodePath("MarginContainer/VBoxContainer/ButtonRetry")
+_btnOptions = NodePath("MarginContainer/VBoxContainer/ButtonOptions")
+_btnMainMenu = NodePath("MarginContainer/VBoxContainer/ButtonMainMenu")
+_btnQuit = NodePath("MarginContainer/VBoxContainer/ButtonQuit")
+
+[node name="Header" parent="MarginContainer/VBoxContainer" index="0"]
+text = "Game Paused"
+
+[node name="ButtonBackToGame" type="Button" parent="MarginContainer/VBoxContainer" index="2"]
+layout_mode = 2
+text = "Continue"
+
+[node name="ButtonRetry" type="Button" parent="MarginContainer/VBoxContainer" index="3"]
+layout_mode = 2
+text = "Retry"
+
+[node name="ButtonOptions" type="Button" parent="MarginContainer/VBoxContainer" index="4"]
+layout_mode = 2
+text = "Settings"
+
+[node name="ButtonMainMenu" type="Button" parent="MarginContainer/VBoxContainer" index="5"]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="ButtonQuit" type="Button" parent="MarginContainer/VBoxContainer" index="6"]
+layout_mode = 2
+text = "Quit"
+
+[node name="HSeparator2" parent="MarginContainer/VBoxContainer" index="7"]
+visible = false

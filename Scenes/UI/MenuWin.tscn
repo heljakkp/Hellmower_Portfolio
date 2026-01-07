@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpivp0dkwow53"]
+
+[ext_resource type="PackedScene" uid="uid://bx0att7mdlb11" path="res://Scenes/UI/MenuPause.tscn" id="1_j4ngj"]
+[ext_resource type="Script" uid="uid://bmk0e84npptev" path="res://Code/UI/MenuWin.cs" id="2_jaxvf"]
+
+[node name="MenuWin" instance=ExtResource("1_j4ngj")]
+script = ExtResource("2_jaxvf")
+
+[node name="Header" parent="MarginContainer/VBoxContainer" index="0"]
+text = "Victory"
+
+[node name="ButtonBackToGame" parent="MarginContainer/VBoxContainer" index="2"]
+visible = false
+
+[node name="ButtonRetry" parent="MarginContainer/VBoxContainer" index="3"]
+visible = false
+
+[node name="ButtonOptions" parent="MarginContainer/VBoxContainer" index="4"]
+visible = false

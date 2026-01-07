@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cqp1yu532y6j0"]
+
+[ext_resource type="Script" uid="uid://d2gtxsovwfuf2" path="res://Code/Main/LevelManager.cs" id="1_nasl0"]
+
+[node name="LevelManager" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_nasl0")

@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://djde2kf85har1"]
+
+[ext_resource type="Script" uid="uid://brw85800t2cib" path="res://Code/Level/PlayerUpgradeEnabler.cs" id="1_oktqd"]
+[ext_resource type="Texture2D" uid="uid://blw0hmxq33ug" path="res://Art/Levels/huskapaassi.png" id="2_ea4g5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f3nwb"]
+size = Vector2(20, 656)
+
+[node name="PlayerUpgradeEnabler" type="Area2D" node_paths=PackedStringArray("_upgradeLabel")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_oktqd")
+_key = 2
+_upgradeLabel = NodePath("CanvasLayer/UpgradeLabel")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.674603, 0.674603)
+texture = ExtResource("2_ea4g5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_f3nwb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="UpgradeLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = -91.0
+offset_right = 113.0
+offset_bottom = -67.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 12)
+size_flags_horizontal = 4
+text = "REEEEEEEEEEEEEEEEEEEE"

@@ -1,0 +1,202 @@
+[gd_scene load_steps=36 format=3 uid="uid://dokg5v5q0sasj"]
+
+[ext_resource type="Script" uid="uid://dvb4goi57nsb7" path="res://Code/Main/AudioManager.cs" id="1_347y2"]
+[ext_resource type="AudioStream" uid="uid://duy5grn753x1f" path="res://Audio/Music/maintheme.wav" id="2_grw27"]
+[ext_resource type="AudioStream" uid="uid://q8owvt1xyjgy" path="res://Audio/Music/stagetheme1.wav" id="3_347y2"]
+[ext_resource type="AudioStream" uid="uid://dejoh043lrmsn" path="res://Audio/Music/interlude.wav" id="3_kfy3h"]
+[ext_resource type="AudioStream" uid="uid://c3gxwb1s45djg" path="res://Audio/Music/stagetheme2.wav" id="4_0cmn7"]
+[ext_resource type="AudioStream" uid="uid://h62v6m5w142g" path="res://Audio/Music/stagetheme3.wav" id="5_kfy3h"]
+[ext_resource type="AudioStream" uid="uid://cfnp56etfch4" path="res://Audio/Music/stagetheme4.wav" id="6_kyid5"]
+[ext_resource type="AudioStream" uid="uid://bfplnh0odcwv3" path="res://Audio/Music/stagetheme5.wav" id="7_vda8g"]
+[ext_resource type="AudioStream" uid="uid://cj8aengknpppo" path="res://Audio/Music/stagetheme6.wav" id="8_8ncl5"]
+[ext_resource type="AudioStream" uid="uid://dx7m6jwqfvl6p" path="res://Audio/Music/stagetheme7.wav" id="9_f45qi"]
+[ext_resource type="AudioStream" uid="uid://d2h4stf1bcxmy" path="res://Audio/Music/stagetheme8.wav" id="10_oc4kp"]
+[ext_resource type="AudioStream" uid="uid://djdpj8feyvt70" path="res://Audio/Music/stagetheme9.wav" id="11_pqtri"]
+[ext_resource type="AudioStream" uid="uid://k5pm6o6weyeb" path="res://Audio/SFX/shotgunshot.mp3" id="13_8ncl5"]
+[ext_resource type="AudioStream" uid="uid://dsk4lxkmwrafm" path="res://Audio/SFX/jump.mp3" id="14_f45qi"]
+[ext_resource type="AudioStream" uid="uid://c0q1ap0ghcijy" path="res://Audio/SFX/boostsound.mp3" id="15_msh0p"]
+[ext_resource type="AudioStream" uid="uid://cy1m2yg0ne6en" path="res://Audio/SFX/raimodeathsound.mp3" id="16_f45qi"]
+[ext_resource type="AudioStream" uid="uid://cdmfi83hpvig6" path="res://Audio/SFX/barfsound.mp3" id="16_ty2v4"]
+[ext_resource type="AudioStream" uid="uid://5b0nn0bovr04" path="res://Audio/SFX/enginesound.mp3" id="17_msh0p"]
+[ext_resource type="AudioStream" uid="uid://di8jtcusmkll1" path="res://Audio/SFX/ignitionsound.mp3" id="18_msh0p"]
+[ext_resource type="AudioStream" uid="uid://dj20ihg68fi1f" path="res://Audio/SFX/deathsound1.mp3" id="19_msh0p"]
+[ext_resource type="AudioStream" uid="uid://qcit642hhdes" path="res://Audio/SFX/deathsound2.mp3" id="20_ty2v4"]
+[ext_resource type="AudioStream" uid="uid://c3pwfiux70hlj" path="res://Audio/SFX/deathsound3.mp3" id="21_ca7md"]
+[ext_resource type="AudioStream" uid="uid://chfo320e2s7mq" path="res://Audio/SFX/reload1.mp3" id="23_2n8rq"]
+[ext_resource type="AudioStream" uid="uid://ctrvi7pukimf1" path="res://Audio/SFX/reload2.mp3" id="24_t3cdy"]
+[ext_resource type="AudioStream" uid="uid://dmywvc6du5qpx" path="res://Audio/SFX/reload3.mp3" id="25_t3cdy"]
+[ext_resource type="AudioStream" uid="uid://b8c7m11xx8hnx" path="res://Audio/SFX/buttonsound.mp3" id="26_0fvia"]
+[ext_resource type="AudioStream" uid="uid://d1a6cuu76i28u" path="res://Audio/SFX/bombdrop.mp3" id="27_s5eci"]
+[ext_resource type="AudioStream" uid="uid://bgdhps2jdsvla" path="res://Audio/SFX/divebomb.mp3" id="28_hppix"]
+[ext_resource type="AudioStream" uid="uid://c2uns816y4e6f" path="res://Audio/SFX/explosion.mp3" id="29_3oac4"]
+[ext_resource type="AudioStream" uid="uid://bhopcbt0iyeil" path="res://Audio/SFX/hitsound.mp3" id="30_hppix"]
+[ext_resource type="AudioStream" uid="uid://lnjcuiss5722" path="res://Audio/SFX/raimomelee1.mp3" id="31_xrr56"]
+[ext_resource type="AudioStream" uid="uid://cjw2f7vsagxu8" path="res://Audio/SFX/raimomelee2.mp3" id="32_s60ip"]
+[ext_resource type="AudioStream" uid="uid://j4pv8qpsx6q3" path="res://Audio/SFX/raimomelee3.mp3" id="33_lsqc7"]
+[ext_resource type="AudioStream" uid="uid://cnctb8wpsj1jj" path="res://Audio/SFX/upgradesound.mp3" id="34_s60ip"]
+[ext_resource type="AudioStream" uid="uid://b6g6f0tkv0t5" path="res://Audio/SFX/1upsound.mp3" id="35_lsqc7"]
+
+[node name="AudioManager" type="Node2D"]
+script = ExtResource("1_347y2")
+
+[node name="MainThemePlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_grw27")
+bus = &"Music"
+
+[node name="InterludePlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_kfy3h")
+bus = &"Music"
+
+[node name="StageTheme1Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_347y2")
+bus = &"Music"
+
+[node name="StageTheme2Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_0cmn7")
+bus = &"Music"
+
+[node name="StageTheme3Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_kfy3h")
+bus = &"Music"
+
+[node name="StageTheme4Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_kyid5")
+bus = &"Music"
+
+[node name="StageTheme5Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_vda8g")
+bus = &"Music"
+
+[node name="StageTheme6Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_8ncl5")
+bus = &"Music"
+
+[node name="StageTheme7Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_f45qi")
+bus = &"Music"
+
+[node name="StageTheme8Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_oc4kp")
+bus = &"Music"
+
+[node name="StageTheme9Player" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_pqtri")
+bus = &"Music"
+
+[node name="ShootSoundPlayer1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_8ncl5")
+volume_db = -3.0
+bus = &"Sfx"
+
+[node name="JumpSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_f45qi")
+volume_db = -8.0
+bus = &"Sfx"
+
+[node name="BoostSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_msh0p")
+volume_db = -6.0
+bus = &"Sfx"
+
+[node name="BarfSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_ty2v4")
+volume_db = -3.0
+bus = &"Sfx"
+
+[node name="RaimoDeathSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_f45qi")
+volume_db = -5.0
+bus = &"Sfx"
+
+[node name="EngineSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_msh0p")
+volume_db = -11.0
+pitch_scale = 0.75
+bus = &"Sfx"
+
+[node name="AccelerationSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_msh0p")
+volume_db = -6.0
+bus = &"Sfx"
+
+[node name="EnemyDeathSoundPlayer1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_msh0p")
+volume_db = -9.0
+bus = &"Sfx"
+
+[node name="EnemyDeathSoundPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_ty2v4")
+volume_db = -9.0
+bus = &"Sfx"
+
+[node name="EnemyDeathSoundPlayer3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_ca7md")
+volume_db = -9.0
+bus = &"Sfx"
+
+[node name="ReloadSoundPlayer1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_2n8rq")
+volume_db = -1.0
+pitch_scale = 1.6
+bus = &"Sfx"
+
+[node name="ReloadSoundPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("24_t3cdy")
+volume_db = -1.0
+pitch_scale = 1.6
+bus = &"Sfx"
+
+[node name="ReloadSoundPlayer3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("25_t3cdy")
+volume_db = -1.0
+pitch_scale = 1.3
+bus = &"Sfx"
+
+[node name="ButtonSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_0fvia")
+bus = &"Sfx"
+
+[node name="BombDropSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("27_s5eci")
+volume_db = -12.0
+bus = &"Sfx"
+
+[node name="DiveBombSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("28_hppix")
+volume_db = -9.0
+bus = &"Sfx"
+
+[node name="ExplosionSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("29_3oac4")
+volume_db = -1.0
+bus = &"Sfx"
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("30_hppix")
+volume_db = -6.0
+bus = &"Sfx"
+
+[node name="MeleeSoundPlayer1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("31_xrr56")
+volume_db = -6.0
+bus = &"Sfx"
+
+[node name="MeleeSoundPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("32_s60ip")
+volume_db = -6.0
+bus = &"Sfx"
+
+[node name="MeleeSoundPlayer3" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("33_lsqc7")
+volume_db = -6.0
+bus = &"Sfx"
+
+[node name="UpgradeSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("34_s60ip")
+volume_db = -3.0
+bus = &"Sfx"
+
+[node name="1upSoundPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("35_lsqc7")
+volume_db = 7.0
+bus = &"Sfx"

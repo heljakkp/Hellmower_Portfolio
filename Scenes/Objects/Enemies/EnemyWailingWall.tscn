@@ -1,0 +1,100 @@
+[gd_scene load_steps=13 format=3 uid="uid://04sjjok3fn0"]
+
+[ext_resource type="Script" uid="uid://b3futv43nsmka" path="res://Code/Objects/Enemies/EnemyMovement.cs" id="2_jdu3j"]
+[ext_resource type="PackedScene" uid="uid://bf6fm7wjs4ey0" path="res://Scenes/Objects/Hitbox.tscn" id="4_3ikyb"]
+[ext_resource type="Texture2D" uid="uid://m2gs5cw80aeg" path="res://Art/Enemies/enemy_wallriver.png" id="4_x411m"]
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="5_vptml"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jixby"]
+size = Vector2(28, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plcko"]
+size = Vector2(20, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmddo"]
+atlas = ExtResource("4_x411m")
+region = Rect2(0, 0, 29, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdu3j"]
+atlas = ExtResource("4_x411m")
+region = Rect2(29, 0, 29, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbri6"]
+atlas = ExtResource("4_x411m")
+region = Rect2(58, 0, 29, 58)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ikyb"]
+atlas = ExtResource("4_x411m")
+region = Rect2(87, 0, 29, 58)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vptml"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmddo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdu3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbri6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ikyb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x411m"]
+size = Vector2(28, 57)
+
+[node name="EnemyWailingWall" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="EnemyMovement" type="Node2D" parent="." node_paths=PackedStringArray("CharacterBody")]
+script = ExtResource("2_jdu3j")
+CharacterBody = NodePath("..")
+
+[node name="EnemyBodyCollider" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_jixby")
+
+[node name="Hitbox" parent="." instance=ExtResource("4_3ikyb")]
+position = Vector2(-1, -1)
+collision_layer = 16
+monitoring = false
+monitorable = false
+
+[node name="DamageComponent" parent="." instance=ExtResource("5_vptml")]
+position = Vector2(-20, -7)
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 64
+collision_mask = 2
+
+[node name="DamageCollider" parent="DamageComponent/DamageArea" index="0"]
+polygon = PackedVector2Array(5, -22, 35, -22, 35, 35, 4, 35)
+
+[node name="ActivationTrigger" type="Area2D" parent="."]
+position = Vector2(-1, 7)
+
+[node name="ActivationTriggerCollider" type="CollisionShape2D" parent="ActivationTrigger"]
+shape = SubResource("RectangleShape2D_plcko")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vptml")
+autoplay = "default"
+frame_progress = 0.677333
+
+[node name="ShotgunBlocker" type="Area2D" parent="." groups=["ShotgunBlocker"]]
+collision_layer = 40
+collision_mask = 40
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShotgunBlocker"]
+position = Vector2(-1, -0.5)
+shape = SubResource("RectangleShape2D_x411m")
+
+[editable path="DamageComponent"]

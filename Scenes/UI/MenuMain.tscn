@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxud0fjy87tdc"]
+
+[ext_resource type="PackedScene" uid="uid://dhbj7hv2peip8" path="res://Scenes/UI/Menu.tscn" id="1_1k747"]
+[ext_resource type="Script" uid="uid://ch7bmsqq0e3b6" path="res://Code/UI/MenuMain.cs" id="2_ig5ws"]
+[ext_resource type="Script" uid="uid://ccluquq1qw485" path="res://Code/stylebox_stacked.gd" id="2_nckm7"]
+[ext_resource type="StyleBox" uid="uid://dwolphmf3udn1" path="res://Themes/MenuTextureStyleBox.tres" id="3_nckm7"]
+[ext_resource type="StyleBox" uid="uid://ciwcoocyxtynw" path="res://Themes/MainMenuBorderStyleBox.tres" id="4_6ulyv"]
+
+[sub_resource type="StyleBox" id="StyleBox_dfa2g"]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = -1.0
+content_margin_top = -1.0
+content_margin_right = -1.0
+content_margin_bottom = -1.0
+script = ExtResource("2_nckm7")
+style_boxes = Array[StyleBox]([ExtResource("3_nckm7"), ExtResource("4_6ulyv")])
+metadata/_custom_type_script = "uid://ccluquq1qw485"
+
+[node name="MenuMain" node_paths=PackedStringArray("_btnNewGame", "_btnLoadGame", "_btnSettings", "_btnQuitGame") instance=ExtResource("1_1k747")]
+anchors_preset = 9
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 130.0
+offset_bottom = 0.0
+grow_horizontal = 1
+theme_override_styles/panel = SubResource("StyleBox_dfa2g")
+script = ExtResource("2_ig5ws")
+_btnNewGame = NodePath("MarginContainer/VBoxContainer/ButtonGameNew")
+_btnLoadGame = NodePath("MarginContainer/VBoxContainer/ButtonGameLoad")
+_btnSettings = NodePath("MarginContainer/VBoxContainer/ButtonSettings")
+_btnQuitGame = NodePath("MarginContainer/VBoxContainer/ButtonQuit")
+
+[node name="VBoxContainer" parent="MarginContainer" index="0"]
+alignment = 1
+
+[node name="Header" parent="MarginContainer/VBoxContainer" index="0"]
+text = "HellMower"
+
+[node name="ButtonGameNew" type="Button" parent="MarginContainer/VBoxContainer" index="2"]
+layout_mode = 2
+text = "New Game"
+
+[node name="ButtonGameLoad" type="Button" parent="MarginContainer/VBoxContainer" index="3"]
+visible = false
+layout_mode = 2
+disabled = true
+text = "Load Game"
+
+[node name="ButtonSettings" type="Button" parent="MarginContainer/VBoxContainer" index="4"]
+layout_mode = 2
+text = "Settings"
+
+[node name="ButtonQuit" type="Button" parent="MarginContainer/VBoxContainer" index="5"]
+layout_mode = 2
+text = "Quit"
+
+[node name="HSeparator2" parent="MarginContainer/VBoxContainer" index="6"]
+visible = false

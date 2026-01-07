@@ -1,0 +1,422 @@
+[gd_scene load_steps=33 format=3 uid="uid://b66o5b061ua1p"]
+
+[ext_resource type="Script" uid="uid://dpkavq1w06ayf" path="res://Code/Objects/Enemies/EnemyAbsolutist.cs" id="1_vmt42"]
+[ext_resource type="Texture2D" uid="uid://bm08g85jxbiia" path="res://Art/Enemies/absolunisti_anim.png" id="2_x5mr4"]
+[ext_resource type="Script" uid="uid://cyl64dd6aj15o" path="res://Code/Objects/Enemies/EnemyMovementAbsolutist.cs" id="3_r65nc"]
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="4_vsvw2"]
+[ext_resource type="Texture2D" uid="uid://b5yfifd3eslyf" path="res://Art/Enemies/absolunisti_death_anim.png" id="5_y0nln"]
+[ext_resource type="AudioStream" uid="uid://chg61pudrh3hu" path="res://Audio/SFX/hammersmash.mp3" id="7_ppjoo"]
+[ext_resource type="AudioStream" uid="uid://vhqcaw4rkhf3" path="res://Audio/SFX/implaugh.mp3" id="7_y0nln"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jixby"]
+size = Vector2(30, 31)
+
+[sub_resource type="Animation" id="Animation_u70ef"]
+length = 0.001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DamageArea:monitorable")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_x5mr4"]
+resource_name = "attack"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42, 0.56, 0.7, 0.84, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(-1, -41), Vector2(-23, -45), Vector2(-48, -45), Vector2(-53, -31), Vector2(-53, -31), Vector2(-48, -44), Vector2(-48, -44), Vector2(-1, -41)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea/DamageCollider:polygon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.28, 0.42, 0.49, 0.7, 0.84, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [PackedVector2Array(-10, 12, -10, -1, 9, -1, 9, 12), PackedVector2Array(-10, 12, -10, -1, 9, -1, 9, 12), PackedVector2Array(-8, 16, 0, 5, 9, -1, 20, 6, 11, 26, 7, 38, -12, 35), PackedVector2Array(-8, 16, 0, 5, 9, -1, 20, 6, 11, 26, 7, 38, -12, 35), PackedVector2Array(-12, 12, 7, 1, 22, -2, 20, 6, 14, 27, 9, 39, -18, 39), PackedVector2Array(10, 0, 35, 0, 34, 12, 10, 12), PackedVector2Array(10, 0, 35, 0, 34, 12, 10, 12), PackedVector2Array(-10, 12, -10, -1, 9, -1, 9, 12)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../AnimatedSprite2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"attack", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../AttackAnimationPlayer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"RESET", -1, 1.0, false],
+"method": &"play"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../EnemyHammerSmashPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DamageArea:monitoring")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("DamageArea:monitorable")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_r65nc"]
+resource_name = "death"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DamageArea:monitoring")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea:monitorable")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vsvw2"]
+_data = {
+&"RESET": SubResource("Animation_u70ef"),
+&"attack": SubResource("Animation_x5mr4"),
+&"death": SubResource("Animation_r65nc")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u70ef"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(0, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsvw2"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(87, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouudr"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(174, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evs3e"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(261, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1q3hm"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(348, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwq4v"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(435, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obf1n"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(522, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pvlq"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(0, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5748i"]
+atlas = ExtResource("2_x5mr4")
+region = Rect2(87, 0, 87, 55)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lagcn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u70ef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsvw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouudr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evs3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1q3hm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwq4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obf1n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u70ef")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pvlq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5748i")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plcko"]
+size = Vector2(20, 263.25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppjoo"]
+atlas = ExtResource("5_y0nln")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsgnq"]
+atlas = ExtResource("5_y0nln")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ed236"]
+atlas = ExtResource("5_y0nln")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qmso"]
+atlas = ExtResource("5_y0nln")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1quc2"]
+atlas = ExtResource("5_y0nln")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lybn3"]
+atlas = ExtResource("5_y0nln")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihkaj"]
+atlas = ExtResource("5_y0nln")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pd14"]
+atlas = ExtResource("5_y0nln")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pysox"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppjoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsgnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ed236")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qmso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1quc2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lybn3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihkaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4pd14")
+}],
+"loop": false,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="EnemyAbsolutist" type="CharacterBody2D" node_paths=PackedStringArray("_attackAnimationPlayer", "_attackTimer", "_attackSprite", "EnemySprite", "DeathSprite")]
+collision_layer = 16
+script = ExtResource("1_vmt42")
+_attackAnimationPlayer = NodePath("AttackAnimationPlayer")
+_attackTimer = NodePath("AttackAnimationPlayer/AttackTimer")
+_attackAnimationSpeed = 1.5
+_attackCooldown = 1.5
+_attackSprite = NodePath("AnimatedSprite2D")
+EnemySprite = NodePath("AnimatedSprite2D")
+DeathSprite = NodePath("DeathSprite")
+
+[node name="EnemyBodyCollider" type="CollisionShape2D" parent="."]
+position = Vector2(4, -1.5)
+shape = SubResource("RectangleShape2D_jixby")
+
+[node name="AttackAnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../DamageComponent")
+libraries = {
+&"": SubResource("AnimationLibrary_vsvw2")
+}
+autoplay = "attack"
+
+[node name="AttackTimer" type="Timer" parent="AttackAnimationPlayer"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-13, -12)
+sprite_frames = SubResource("SpriteFrames_lagcn")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="EnemyMovement" type="Node2D" parent="." node_paths=PackedStringArray("CharacterBody")]
+script = ExtResource("3_r65nc")
+_speed = 30.0
+CharacterBody = NodePath("..")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["Hitbox"]]
+collision_layer = 16
+collision_mask = 12
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox"]
+polygon = PackedVector2Array(-10, -17, -13, 7, -8, 14, 18, 14, 19, -7, 14, -17)
+
+[node name="DamageComponent" parent="." instance=ExtResource("4_vsvw2")]
+position = Vector2(-1, -41)
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 64
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="DamageCollider" parent="DamageComponent/DamageArea" index="0"]
+position = Vector2(18, 9)
+polygon = PackedVector2Array(-10, 12, -10, -1, 9, -1, 9, 12)
+
+[node name="DamageComponent2" parent="." instance=ExtResource("4_vsvw2")]
+position = Vector2(-16, -16)
+
+[node name="DamageArea" parent="DamageComponent2" index="0"]
+collision_layer = 64
+collision_mask = 2
+
+[node name="DamageCollider" parent="DamageComponent2/DamageArea" index="0"]
+position = Vector2(18, 9)
+polygon = PackedVector2Array(-14, 15, -12, -9, 13, -10, 16, 0, 9, 13, 16, 20, -10, 21)
+
+[node name="ActivationTrigger" type="Area2D" parent="."]
+position = Vector2(-193, -1)
+collision_layer = 0
+collision_mask = 2
+
+[node name="ActivationTriggerCollider" type="CollisionShape2D" parent="ActivationTrigger"]
+position = Vector2(-342, -36)
+shape = SubResource("RectangleShape2D_plcko")
+
+[node name="DeathSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(9, -10)
+sprite_frames = SubResource("SpriteFrames_pysox")
+
+[node name="EnemyLaughPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_y0nln")
+volume_db = -3.0
+max_distance = 550.0
+panning_strength = 2.0
+bus = &"Sfx"
+
+[node name="EnemyHammerSmashPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_ppjoo")
+max_distance = 550.0
+bus = &"Sfx"
+
+[editable path="DamageComponent"]
+[editable path="DamageComponent2"]

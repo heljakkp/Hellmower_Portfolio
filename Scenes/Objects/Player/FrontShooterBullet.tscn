@@ -1,0 +1,98 @@
+[gd_scene load_steps=12 format=3 uid="uid://dvjw2le7untpg"]
+
+[ext_resource type="Script" uid="uid://dg2n5byvmxte7" path="res://Code/Objects/Player/FrontShooterBullet.cs" id="1_74cj4"]
+[ext_resource type="Texture2D" uid="uid://8d1f8yaefmnb" path="res://Art/Placeholders/leikkuri.rengas_etu.png" id="1_87llb"]
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="2_74cj4"]
+[ext_resource type="Texture2D" uid="uid://clfx0dfwnt8hn" path="res://Art/Placeholders/Shotgun_pellets-Sheet.png" id="4_f6avu"]
+[ext_resource type="Texture2D" uid="uid://bem672n53468s" path="res://Art/Placeholders/Light.png" id="4_icklj"]
+[ext_resource type="Texture2D" uid="uid://do71a8kbiax54" path="res://Art/Placeholders/SoftLight2.png" id="6_2da6g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ipdw"]
+atlas = ExtResource("4_f6avu")
+region = Rect2(0, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8h4de"]
+atlas = ExtResource("4_f6avu")
+region = Rect2(128, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcebb"]
+atlas = ExtResource("4_f6avu")
+region = Rect2(256, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3nwb"]
+atlas = ExtResource("4_f6avu")
+region = Rect2(384, 0, 128, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_icklj"]
+animations = [{
+"frames": [{
+"duration": 0.01,
+"texture": null
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_3ipdw")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_8h4de")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcebb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3nwb")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="FrontShooterBullet" type="Node2D" node_paths=PackedStringArray("BulletDamageComponent", "_damageArea", "_blastLight", "_muzzleFlash")]
+script = ExtResource("1_74cj4")
+BulletSpeed = 1000.0
+BulletDamageComponent = NodePath("DamageComponent")
+_damageArea = NodePath("DamageComponent/DamageArea")
+_blastLight = NodePath("DamageComponent/DamageArea/PointLight2D")
+_muzzleFlash = NodePath("MuzzleFlash")
+_muzzleFlashDuration = 0.15
+_blastLightMaxScale = 3.0
+_blastLightScaleSpeed = 10.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-15, 0)
+texture = ExtResource("1_87llb")
+
+[node name="DamageComponent" parent="." instance=ExtResource("2_74cj4")]
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 8
+collision_mask = 48
+
+[node name="PointLight2D" type="PointLight2D" parent="DamageComponent/DamageArea" index="0"]
+position = Vector2(-3, 0)
+color = Color(0.956863, 0.980392, 0.615686, 1)
+energy = 2.0
+texture = ExtResource("4_icklj")
+offset = Vector2(9.03, 0)
+texture_scale = 0.2
+
+[node name="DamageCollider" parent="DamageComponent/DamageArea" index="1"]
+polygon = PackedVector2Array(0, 0, 7, 30, 13, 0, 7, -14)
+
+[node name="ShotgunAnimation" type="AnimatedSprite2D" parent="."]
+position = Vector2(105, 0)
+scale = Vector2(1.63281, 1)
+sprite_frames = SubResource("SpriteFrames_icklj")
+autoplay = "default"
+
+[node name="MuzzleFlash" type="PointLight2D" parent="."]
+color = Color(1, 1, 0.823529, 1)
+energy = 2.0
+shadow_enabled = true
+texture = ExtResource("6_2da6g")
+texture_scale = 0.4
+
+[editable path="DamageComponent"]

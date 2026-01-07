@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ubglqaee8jty"]
+
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="1_mw3li"]
+
+[node name="UpShooterBullet" type="Node2D"]
+
+[node name="DamageComponent" parent="." instance=ExtResource("1_mw3li")]

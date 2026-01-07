@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvntohnmh8jt7"]
+
+[ext_resource type="Script" uid="uid://crre78uyck4jp" path="res://Code/Level/EnemySegment.cs" id="1_mjitk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1gik"]
+size = Vector2(20, 606)
+
+[node name="EnemySegment" type="Node2D"]
+script = ExtResource("1_mjitk")
+
+[node name="EntryCheckPoint" type="Area2D" parent="."]
+position = Vector2(-918, 186)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntryCheckPoint"]
+shape = SubResource("RectangleShape2D_a1gik")
+
+[node name="ExitCheckPoint" type="Area2D" parent="."]
+position = Vector2(286, 183)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitCheckPoint"]
+shape = SubResource("RectangleShape2D_a1gik")
+
+[node name="Enemies" type="Node2D" parent="."]
+position = Vector2(-172, 25)

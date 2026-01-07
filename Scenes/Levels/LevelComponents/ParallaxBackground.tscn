@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bifd7kqwbegq"]
+
+[node name="ParallaxBackground" type="Node2D"]
+
+[node name="ParallaxSky" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(1024, 0)
+
+[node name="SkySprite" type="Sprite2D" parent="ParallaxSky"]
+position = Vector2(499, 179)
+
+[node name="ParallaxUpperLayer" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(1565, 166)
+repeat_size = Vector2(600, 0)
+autoscroll = Vector2(-30, 0)
+repeat_times = 4
+
+[node name="UpperLayerSprite" type="Sprite2D" parent="ParallaxUpperLayer"]
+position = Vector2(619, -87)
+
+[node name="ParallaxLowerLayer" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(1024, 0)
+
+[node name="LowerLayerSprite" type="Sprite2D" parent="ParallaxLowerLayer"]
+position = Vector2(504, 179)

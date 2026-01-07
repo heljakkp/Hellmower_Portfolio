@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dd4hwbp6yx877"]
+
+[ext_resource type="Script" uid="uid://rsilw4mcbl1l" path="res://Code/Main/SaveManager.cs" id="1_4k6ue"]
+
+[node name="SaveManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_4k6ue")

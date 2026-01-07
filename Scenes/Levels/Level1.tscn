@@ -1,0 +1,229 @@
+[gd_scene load_steps=14 format=3 uid="uid://c28vxg1qvbwi5"]
+
+[ext_resource type="Script" uid="uid://bgqvfhkup8e2x" path="res://Code/Level/Level.cs" id="1_jcebb"]
+[ext_resource type="PackedScene" uid="uid://d3er6f025oe6j" path="res://Scenes/Objects/Player/camera.tscn" id="2_xvio3"]
+[ext_resource type="PackedScene" uid="uid://bifd7kqwbegq" path="res://Scenes/Levels/LevelComponents/ParallaxBackground.tscn" id="3_4d3fe"]
+[ext_resource type="Texture2D" uid="uid://dfvsqts4yelv0" path="res://Art/Levels/background_level1.png" id="3_n5ptj"]
+[ext_resource type="PackedScene" uid="uid://b66o5b061ua1p" path="res://Scenes/Objects/Enemies/EnemyAbsolutist.tscn" id="7_57lp3"]
+[ext_resource type="PackedScene" uid="uid://bvntohnmh8jt7" path="res://Scenes/Levels/LevelComponents/EnemySegment.tscn" id="7_f3nwb"]
+[ext_resource type="PackedScene" uid="uid://kuvim1xpothv" path="res://Scenes/Objects/Enemies/EnemyTaxBear.tscn" id="8_n5ptj"]
+[ext_resource type="PackedScene" uid="uid://djde2kf85har1" path="res://Scenes/Levels/LevelComponents/PlayerUpgradeEnabler.tscn" id="9_jcebb"]
+[ext_resource type="Script" uid="uid://eiy0tae2arcm" path="res://Code/Level/GroundSegment.cs" id="10_57lp3"]
+[ext_resource type="Texture2D" uid="uid://c5afhm00safch" path="res://Art/Levels/flesh1.png" id="10_n5ptj"]
+[ext_resource type="Texture2D" uid="uid://bvc6fdn652rt4" path="res://Art/Player/shotgun_anim.png" id="11_n5ptj"]
+[ext_resource type="PackedScene" uid="uid://md5tbpynjoiw" path="res://Scenes/Levels/LevelComponents/MusicSwitcher.tscn" id="12_n5ptj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57lp3"]
+size = Vector2(2355, 453.5)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_jcebb")
+DisplayName = "I - II"
+StageThemeMusic = 3
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("3_4d3fe")]
+
+[node name="ParallaxSky" parent="ParallaxBackground" index="0"]
+repeat_size = Vector2(960, 0)
+
+[node name="SkySprite" parent="ParallaxBackground/ParallaxSky" index="0"]
+position = Vector2(480, 180)
+texture = ExtResource("3_n5ptj")
+
+[node name="PlayerSpawnPoint" type="Node2D" parent="."]
+position = Vector2(81, 266)
+
+[node name="Camera" parent="." instance=ExtResource("2_xvio3")]
+position = Vector2(1006, 245)
+RightTolerance = 100.0
+
+[node name="LevelClearedArea" type="Area2D" parent="."]
+position = Vector2(10877, 90)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelClearedArea"]
+position = Vector2(185.5, 777.25)
+shape = SubResource("RectangleShape2D_57lp3")
+
+[node name="EnemySegment" parent="." instance=ExtResource("7_f3nwb")]
+position = Vector2(1511, 35)
+
+[node name="EnemyAbsolutist" parent="EnemySegment/Enemies" index="0" instance=ExtResource("7_57lp3")]
+position = Vector2(-185, 227)
+_attackCooldown = 2.0
+
+[node name="EnemyAbsolutist2" parent="EnemySegment/Enemies" index="1" instance=ExtResource("7_57lp3")]
+position = Vector2(228, 255)
+
+[node name="EnemyAbsolutist3" parent="EnemySegment/Enemies" index="2" instance=ExtResource("7_57lp3")]
+position = Vector2(392, 246)
+
+[node name="EnemySegment2" parent="." instance=ExtResource("7_f3nwb")]
+position = Vector2(2934, 35)
+
+[node name="EnemyAbsolutist" parent="EnemySegment2/Enemies" index="0" instance=ExtResource("7_57lp3")]
+position = Vector2(-175, 234)
+
+[node name="EnemyAbsolutist2" parent="EnemySegment2/Enemies" index="1" instance=ExtResource("7_57lp3")]
+position = Vector2(-89, 232)
+
+[node name="EnemyAbsolutist3" parent="EnemySegment2/Enemies" index="2" instance=ExtResource("7_57lp3")]
+position = Vector2(51, 226)
+
+[node name="EnemyAbsolutist4" parent="EnemySegment2/Enemies" index="3" instance=ExtResource("7_57lp3")]
+position = Vector2(129, 230)
+
+[node name="EnemyAbsolutist5" parent="EnemySegment2/Enemies" index="4" instance=ExtResource("7_57lp3")]
+position = Vector2(286, 237)
+
+[node name="EnemyAbsolutist6" parent="EnemySegment2/Enemies" index="5" instance=ExtResource("7_57lp3")]
+position = Vector2(375, 241)
+
+[node name="EnemySegment3" parent="." instance=ExtResource("7_f3nwb")]
+position = Vector2(4360, -13)
+
+[node name="EnemyTaxBear" parent="EnemySegment3/Enemies" index="0" instance=ExtResource("8_n5ptj")]
+position = Vector2(-379, 278)
+
+[node name="EnemyTaxBear2" parent="EnemySegment3/Enemies" index="1" instance=ExtResource("8_n5ptj")]
+position = Vector2(165, 259)
+
+[node name="EnemySegment4" parent="." instance=ExtResource("7_f3nwb")]
+position = Vector2(5720, 23)
+
+[node name="ExitCheckPoint" parent="EnemySegment4" index="1"]
+position = Vector2(910, 219)
+
+[node name="EnemyAbsolutist" parent="EnemySegment4/Enemies" index="0" instance=ExtResource("7_57lp3")]
+position = Vector2(-185, 243)
+
+[node name="EnemyTaxBear" parent="EnemySegment4/Enemies" index="1" instance=ExtResource("8_n5ptj")]
+position = Vector2(-117, 228)
+
+[node name="EnemyAbsolutist2" parent="EnemySegment4/Enemies" index="2" instance=ExtResource("7_57lp3")]
+position = Vector2(128, 256)
+
+[node name="EnemyTaxBear2" parent="EnemySegment4/Enemies" index="3" instance=ExtResource("8_n5ptj")]
+position = Vector2(211, 236)
+
+[node name="EnemyAbsolutist3" parent="EnemySegment4/Enemies" index="4" instance=ExtResource("7_57lp3")]
+position = Vector2(578, 245)
+
+[node name="EnemyAbsolutist4" parent="EnemySegment4/Enemies" index="5" instance=ExtResource("7_57lp3")]
+position = Vector2(680, 240)
+
+[node name="EnemyTaxBear3" parent="EnemySegment4/Enemies" index="6" instance=ExtResource("8_n5ptj")]
+position = Vector2(724, 223)
+
+[node name="EnemySegment5" parent="." instance=ExtResource("7_f3nwb")]
+position = Vector2(7666, 43)
+
+[node name="ExitCheckPoint" parent="EnemySegment5" index="1"]
+position = Vector2(1217, 220)
+
+[node name="EnemyAbsolutist" parent="EnemySegment5/Enemies" index="0" instance=ExtResource("7_57lp3")]
+position = Vector2(-219, 235)
+
+[node name="EnemyAbsolutist2" parent="EnemySegment5/Enemies" index="1" instance=ExtResource("7_57lp3")]
+position = Vector2(-139, 233)
+
+[node name="EnemyTaxBear" parent="EnemySegment5/Enemies" index="2" instance=ExtResource("8_n5ptj")]
+position = Vector2(-71, 214)
+
+[node name="EnemyTaxBear2" parent="EnemySegment5/Enemies" index="3" instance=ExtResource("8_n5ptj")]
+position = Vector2(-11, 215)
+
+[node name="EnemyAbsolutist3" parent="EnemySegment5/Enemies" index="4" instance=ExtResource("7_57lp3")]
+position = Vector2(210, 228)
+
+[node name="EnemyAbsolutist4" parent="EnemySegment5/Enemies" index="5" instance=ExtResource("7_57lp3")]
+position = Vector2(316, 232)
+
+[node name="EnemyTaxBear3" parent="EnemySegment5/Enemies" index="6" instance=ExtResource("8_n5ptj")]
+position = Vector2(373, 217)
+
+[node name="EnemyAbsolutist5" parent="EnemySegment5/Enemies" index="7" instance=ExtResource("7_57lp3")]
+position = Vector2(904, 247)
+
+[node name="EnemyAbsolutist6" parent="EnemySegment5/Enemies" index="8" instance=ExtResource("7_57lp3")]
+position = Vector2(954, 251)
+
+[node name="EnemyAbsolutist7" parent="EnemySegment5/Enemies" index="9" instance=ExtResource("7_57lp3")]
+position = Vector2(1004, 253)
+
+[node name="EnemyAbsolutist8" parent="EnemySegment5/Enemies" index="10" instance=ExtResource("7_57lp3")]
+position = Vector2(1052, 256)
+
+[node name="EnemyAbsolutist9" parent="EnemySegment5/Enemies" index="11" instance=ExtResource("7_57lp3")]
+position = Vector2(1201, 258)
+
+[node name="EnemyAbsolutist10" parent="EnemySegment5/Enemies" index="12" instance=ExtResource("7_57lp3")]
+position = Vector2(1249, 258)
+
+[node name="EnemyAbsolutist11" parent="EnemySegment5/Enemies" index="13" instance=ExtResource("7_57lp3")]
+position = Vector2(1308, 260)
+
+[node name="GroundSegment" type="StaticBody2D" parent="." groups=["Ground"]]
+position = Vector2(199, 427)
+script = ExtResource("10_57lp3")
+
+[node name="Polygon2D" type="Polygon2D" parent="GroundSegment"]
+texture_repeat = 2
+texture = ExtResource("10_n5ptj")
+polygon = PackedVector2Array(-4, -114, 133, -103, 218, -103, 268, -101, 327, -106, 388, -106, 478, -93, 587, -105, 833, -124, 1029, -126, 1304, -92, 1646, -112, 2057, -107, 2602, -125, 3354, -92, 4642, -143, 5475, -106, 6374, -135, 6764, -101, 7425, -118, 8555, -80, 9317, -115, 9924, -86, 10662, -97, 9630, 120, 7501, 113, 6679, 139, 5181, 79, 3434, 102, 1667, 55, 1101, 45, 566.595, 63.8175, 18.9363, 120.903, -238, 31, -210, -102, -120, -121)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundSegment"]
+polygon = PackedVector2Array(-4, -114, 133, -103, 218, -103, 268, -101, 327, -106, 388, -106, 478, -93, 587, -105, 833, -124, 1029, -126, 1304, -92, 1646, -112, 2057, -107, 2602, -125, 3354, -92, 4642, -143, 5475, -106, 6374, -135, 6764, -101, 7425, -118, 8555, -80, 9317, -115, 9924, -86, 10662, -97, 9630, 120, 7501, 113, 6679, 139, 5181, 79, 3434, 102, 1667, 55, 1101, 45, 566.595, 63.8175, 18.9363, 120.903, -238, 31, -210, -102, -120, -121)
+
+[node name="PlayerUpgradeEnabler" parent="." instance=ExtResource("9_jcebb")]
+position = Vector2(3326, 239)
+_key = 1
+
+[node name="Sprite2D" parent="PlayerUpgradeEnabler" index="0"]
+scale = Vector2(1.31, 1.31)
+texture = ExtResource("11_n5ptj")
+hframes = 5
+
+[node name="UpgradeLabel" parent="PlayerUpgradeEnabler/CanvasLayer" index="0"]
+text = "Shotgun unlocked! 
+
+\"LMB/ J\"
+Gamepad: Left Action"
+
+[node name="MusicSwitcher" parent="." instance=ExtResource("12_n5ptj")]
+position = Vector2(4724, 203)
+MusicTheme = 4
+_fromMusic = 3
+_toMusic = 4
+
+[node name="PlayerUpgradeEnabler2" parent="." instance=ExtResource("9_jcebb")]
+position = Vector2(281, 279)
+_key = 0
+
+[node name="Sprite2D" parent="PlayerUpgradeEnabler2" index="0"]
+visible = false
+
+[node name="UpgradeLabel" parent="PlayerUpgradeEnabler2/CanvasLayer" index="0"]
+offset_top = -172.0
+offset_bottom = 34.0
+text = "Mow down your enemies!
+
+Decelerate / Accelerate: 
+
+\"A / D\"
+Gamepad: \"L / R\"
+
+Boost: 
+
+\"LShift\"
+Gamepad: \"Right Trigger\""
+
+[editable path="ParallaxBackground"]
+[editable path="EnemySegment"]
+[editable path="EnemySegment2"]
+[editable path="EnemySegment3"]
+[editable path="EnemySegment4"]
+[editable path="EnemySegment5"]
+[editable path="PlayerUpgradeEnabler"]
+[editable path="PlayerUpgradeEnabler2"]

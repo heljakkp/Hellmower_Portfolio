@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://b64c5f2ypnpho"]
+
+[ext_resource type="PackedScene" uid="uid://bmxw21qjaq6yh" path="res://Scenes/UI/Hud/HudElementValueDisplayText.tscn" id="1_u57nq"]
+[ext_resource type="Script" uid="uid://fwukjb3o020g" path="res://Code/UI/Hud.cs" id="1_ynf6e"]
+[ext_resource type="PackedScene" uid="uid://ipm6a16mtp44" path="res://Scenes/UI/Hud/HudElementShotgunDisplay.tscn" id="3_p58to"]
+
+[node name="Hud" type="PanelContainer" node_paths=PackedStringArray("_livesDisplay", "_scoreDisplay", "_levelDisplay")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -43.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_ynf6e")
+_livesDisplay = NodePath("MarginContainer/HudElements/HealthDisplay")
+_scoreDisplay = NodePath("MarginContainer/HudElements/ScoreDisplay")
+_levelDisplay = NodePath("MarginContainer/HudElements/ValueDisplayText")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HudElements" type="HFlowContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 50
+
+[node name="HealthDisplay" parent="MarginContainer/HudElements" instance=ExtResource("1_u57nq")]
+layout_mode = 2
+
+[node name="Value" parent="MarginContainer/HudElements/HealthDisplay" index="1"]
+text = "5"
+
+[node name="ScoreDisplay" parent="MarginContainer/HudElements" instance=ExtResource("1_u57nq")]
+layout_mode = 2
+
+[node name="Title" parent="MarginContainer/HudElements/ScoreDisplay" index="0"]
+text = "Score:"
+
+[node name="Value" parent="MarginContainer/HudElements/ScoreDisplay" index="1"]
+text = "0"
+
+[node name="ValueDisplayText" parent="MarginContainer/HudElements" instance=ExtResource("1_u57nq")]
+layout_mode = 2
+
+[node name="Title" parent="MarginContainer/HudElements/ValueDisplayText" index="0"]
+text = "Level:"
+
+[node name="Value" parent="MarginContainer/HudElements/ValueDisplayText" index="1"]
+text = "xyz"
+
+[node name="ShotgunDisplay" parent="MarginContainer/HudElements" instance=ExtResource("3_p58to")]
+layout_mode = 2
+
+[editable path="MarginContainer/HudElements/HealthDisplay"]
+[editable path="MarginContainer/HudElements/ScoreDisplay"]
+[editable path="MarginContainer/HudElements/ValueDisplayText"]
+[editable path="MarginContainer/HudElements/ShotgunDisplay"]

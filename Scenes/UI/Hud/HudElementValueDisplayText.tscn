@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmxw21qjaq6yh"]
+
+[ext_resource type="Script" uid="uid://b10rcxvsvx7jk" path="res://Code/UI/HudElementValueDisplayText.cs" id="1_fox3b"]
+
+[node name="ValueDisplayText" type="HBoxContainer"]
+script = ExtResource("1_fox3b")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 2
+text = "Lives:"
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 2
+text = "xxx"

@@ -1,0 +1,241 @@
+[gd_scene load_steps=33 format=3 uid="uid://kuvim1xpothv"]
+
+[ext_resource type="Script" uid="uid://d0lvewgtibmun" path="res://Code/Objects/Enemies/EnemyTaxBear.cs" id="1_m3avh"]
+[ext_resource type="Texture2D" uid="uid://cun6al8sprkxh" path="res://Art/Enemies/verokarhu.anim.png" id="1_pv16g"]
+[ext_resource type="Script" uid="uid://ddwy3r6wde41n" path="res://Code/Objects/Enemies/TaxBearMovement.cs" id="3_j434i"]
+[ext_resource type="PackedScene" uid="uid://mvg0v0fiiynu" path="res://Scenes/Objects/Enemies/EnemyTaxbearBullet.tscn" id="5_m3avh"]
+[ext_resource type="Script" uid="uid://bluivxf5xtfc2" path="res://Code/Objects/Enemies/EnemyForwardShooter.cs" id="5_m6tp3"]
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="6_m6tp3"]
+[ext_resource type="Texture2D" uid="uid://ccdamviufaog2" path="res://Art/Enemies/verokarhu_death_anim.png" id="7_0ox1n"]
+[ext_resource type="AudioStream" uid="uid://bpliial6k0u06" path="res://Audio/SFX/taxbearshoot.mp3" id="8_ca0cy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jixby"]
+size = Vector2(38, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6tp3"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(0, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3avh"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(42, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ox1n"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(84, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca0cy"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(126, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wcwgo"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(168, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m586"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(210, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ef6c1"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(252, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlkwd"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(294, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hry3w"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(336, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmg1s"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(378, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71f6i"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(420, 0, 42, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uwef"]
+atlas = ExtResource("1_pv16g")
+region = Rect2(462, 0, 42, 65)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_20iow"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6tp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3avh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ox1n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca0cy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wcwgo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m586")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ef6c1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlkwd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hry3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmg1s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71f6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uwef")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plcko"]
+size = Vector2(20, 263.25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20iow"]
+atlas = ExtResource("7_0ox1n")
+region = Rect2(0, 0, 57, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8jws"]
+atlas = ExtResource("7_0ox1n")
+region = Rect2(57, 0, 57, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0atf"]
+atlas = ExtResource("7_0ox1n")
+region = Rect2(114, 0, 57, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwa8g"]
+atlas = ExtResource("7_0ox1n")
+region = Rect2(171, 0, 57, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewj4u"]
+atlas = ExtResource("7_0ox1n")
+region = Rect2(228, 0, 57, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he1bg"]
+atlas = ExtResource("7_0ox1n")
+region = Rect2(285, 0, 57, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e34mx"]
+atlas = ExtResource("7_0ox1n")
+region = Rect2(342, 0, 57, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2gsf"]
+atlas = ExtResource("7_0ox1n")
+region = Rect2(399, 0, 57, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ca0cy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20iow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8jws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0atf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwa8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewj4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_he1bg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e34mx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2gsf")
+}],
+"loop": false,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="EnemyTaxBear" type="CharacterBody2D" node_paths=PackedStringArray("_forwardShooter", "EnemySprite", "DeathSprite")]
+collision_layer = 16
+script = ExtResource("1_m3avh")
+_forwardShooter = NodePath("EnemyForwardShooter")
+EnemySprite = NodePath("AnimatedSprite2D")
+DeathSprite = NodePath("DeathSprite")
+
+[node name="EnemyBodyCollider" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_jixby")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_20iow")
+autoplay = "default"
+
+[node name="EnemyMovement" type="Node2D" parent="." node_paths=PackedStringArray("_enemyForwardShooter", "CharacterBody")]
+script = ExtResource("3_j434i")
+_enemyForwardShooter = NodePath("../EnemyForwardShooter")
+CharacterBody = NodePath("..")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["Hitbox"]]
+collision_layer = 16
+collision_mask = 12
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hitbox"]
+polygon = PackedVector2Array(-18, 30, -10, 7, -17, -14, -8, -29, 5, -33, 17, -26, 18, -20, 11, 4, 17, 16, 21, 28, 21, 33, -18, 32)
+
+[node name="ActivationTrigger" type="Area2D" parent="."]
+position = Vector2(-193, -1)
+collision_layer = 0
+collision_mask = 2
+
+[node name="ActivationTriggerCollider" type="CollisionShape2D" parent="ActivationTrigger"]
+position = Vector2(-124, -44)
+shape = SubResource("RectangleShape2D_plcko")
+
+[node name="EnemyForwardShooter" type="Node2D" parent="." node_paths=PackedStringArray("_bulletSpawnPoint", "_fireSound")]
+position = Vector2(-33, 0)
+script = ExtResource("5_m6tp3")
+_bulletScene = ExtResource("5_m3avh")
+_firingInterval = 3.0
+_bulletSpawnPoint = NodePath("BulletSpawnPoint")
+_fireSound = NodePath("../TaxBearShootPlayer")
+
+[node name="BulletSpawnPoint" type="Node2D" parent="EnemyForwardShooter"]
+position = Vector2(11, 9)
+
+[node name="DamageComponent" parent="." instance=ExtResource("6_m6tp3")]
+position = Vector2(1, -4)
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 64
+collision_mask = 2
+
+[node name="DamageCollider" parent="DamageComponent/DamageArea" index="0"]
+position = Vector2(-1, 0)
+polygon = PackedVector2Array(-16, -9, -6, -26, 7, -28, 16, -20, 8, 9, 20, 36, -17, 35, -9, 12)
+
+[node name="DeathSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = SubResource("SpriteFrames_ca0cy")
+
+[node name="TaxBearShootPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_ca0cy")
+volume_db = 7.0
+bus = &"Sfx"
+
+[editable path="DamageComponent"]

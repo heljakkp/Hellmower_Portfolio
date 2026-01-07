@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SettingsData" load_steps=6 format=3 uid="uid://dkx5n7ixe68q2"]
+
+[ext_resource type="Script" uid="uid://b2f6ab1k2bkme" path="res://Code/Data/SettingsData.cs" id="1_qpy3o"]
+[ext_resource type="Script" uid="uid://b3l8s52wm5jqv" path="res://Code/Data/AudioSettingsData.cs" id="1_r23vh"]
+[ext_resource type="Script" uid="uid://dyckh62tcsttb" path="res://Code/Data/VideoSettingsData.cs" id="2_w0x41"]
+
+[sub_resource type="Resource" id="Resource_r23vh"]
+script = ExtResource("1_r23vh")
+_masterVolume = 1.0
+_musicVolume = 1.0
+_sfxVolume = 1.0
+
+[sub_resource type="Resource" id="Resource_w0x41"]
+script = ExtResource("2_w0x41")
+_baseResolution = Vector2i(640, 360)
+_resolutionMultiplier = 1
+_isFullscreen = false
+
+[resource]
+script = ExtResource("1_qpy3o")
+AudioSettingsData = SubResource("Resource_r23vh")
+VideoSettingsData = SubResource("Resource_w0x41")
+metadata/_custom_type_script = "uid://b2f6ab1k2bkme"

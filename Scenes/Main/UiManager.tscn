@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0aobvbnhtp3o"]
+
+[ext_resource type="Script" uid="uid://dg4e3nn0unxs3" path="res://Code/Main/UiManager.cs" id="1_i2ylq"]
+
+[node name="UiManager" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_i2ylq")

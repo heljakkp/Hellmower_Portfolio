@@ -1,0 +1,730 @@
+[gd_scene load_steps=46 format=3 uid="uid://0cx6lavwfcgs"]
+
+[ext_resource type="Script" uid="uid://bgqvfhkup8e2x" path="res://Code/Level/Level.cs" id="1_qjk2c"]
+[ext_resource type="PackedScene" uid="uid://bifd7kqwbegq" path="res://Scenes/Levels/LevelComponents/ParallaxBackground.tscn" id="2_c3vhr"]
+[ext_resource type="Texture2D" uid="uid://lr8fodebjt54" path="res://Art/Levels/backroundSky.png" id="3_dtksx"]
+[ext_resource type="Texture2D" uid="uid://bbkyxhadomfi8" path="res://Art/Levels/GroundMeatGround.png" id="4_dtksx"]
+[ext_resource type="Texture2D" uid="uid://swy2ueh3n0oj" path="res://Art/Levels/Cloud1.png" id="4_i441d"]
+[ext_resource type="Texture2D" uid="uid://dftc0w17k6woa" path="res://Art/Levels/backroundForestLake.png" id="5_cikbf"]
+[ext_resource type="Texture2D" uid="uid://dui8hi2lf38sl" path="res://Art/Levels/background5_Trees.png" id="6_t1wra"]
+[ext_resource type="Texture2D" uid="uid://vu4m2btoenju" path="res://Art/Levels/grass.png" id="7_ovwos"]
+[ext_resource type="Texture2D" uid="uid://cfelovwtn46jq" path="res://Art/Player/raimo_idle.png" id="8_i441d"]
+[ext_resource type="Texture2D" uid="uid://cupswywf0geg7" path="res://Art/Placeholders/tire_mower_rear.png" id="9_cikbf"]
+[ext_resource type="Texture2D" uid="uid://cb3qe4q85e7tu" path="res://Art/Placeholders/tire_mower_front.png" id="10_t1wra"]
+[ext_resource type="Texture2D" uid="uid://deuj0ufp21i81" path="res://Art/Player/mower_blade.png" id="11_ovwos"]
+[ext_resource type="Texture2D" uid="uid://2c1al0u2ooi7" path="res://Art/Levels/Intro/kurre.png" id="14_ovwos"]
+[ext_resource type="Texture2D" uid="uid://bm08g85jxbiia" path="res://Art/Enemies/absolunisti_anim.png" id="14_xpbkv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cikbf"]
+atlas = ExtResource("8_i441d")
+region = Rect2(0, 0, 48, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1wra"]
+atlas = ExtResource("8_i441d")
+region = Rect2(48, 0, 48, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovwos"]
+atlas = ExtResource("8_i441d")
+region = Rect2(96, 0, 48, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpbkv"]
+atlas = ExtResource("8_i441d")
+region = Rect2(144, 0, 48, 49)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_60nss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cikbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1wra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovwos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xpbkv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60nss"]
+atlas = ExtResource("11_ovwos")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5o4rf"]
+atlas = ExtResource("11_ovwos")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7ymx"]
+atlas = ExtResource("11_ovwos")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b54vf"]
+atlas = ExtResource("11_ovwos")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mtpfd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60nss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5o4rf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7ymx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b54vf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtpfd"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(0, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1kwa"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(87, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qf75n"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(174, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x650v"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(261, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtppa"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(348, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0oxi2"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(435, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqmkh"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(522, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6jvn"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(0, 0, 87, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0bvw"]
+atlas = ExtResource("14_xpbkv")
+region = Rect2(87, 0, 87, 55)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eqmkh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtpfd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1kwa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qf75n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x650v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtppa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0oxi2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqmkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtpfd")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6jvn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0bvw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb7gv"]
+atlas = ExtResource("14_ovwos")
+region = Rect2(0, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p64wl"]
+atlas = ExtResource("14_ovwos")
+region = Rect2(80, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6wjq"]
+atlas = ExtResource("14_ovwos")
+region = Rect2(160, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4c6t"]
+atlas = ExtResource("14_ovwos")
+region = Rect2(240, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5bqp"]
+atlas = ExtResource("14_ovwos")
+region = Rect2(320, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xephx"]
+atlas = ExtResource("14_ovwos")
+region = Rect2(400, 0, 80, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ekev6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb7gv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p64wl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6wjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4c6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5bqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xephx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3u4r"]
+size = Vector2(20, 603)
+
+[sub_resource type="Animation" id="Animation_cikbf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Raimo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-48, 328)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Raimo:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Raimo/TireMowerRear:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(13, 23)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Raimo/TireMowerFront:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-7, 24)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ParallaxBackground/ParallaxSky:autoscroll")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-10, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ParallaxBackground/ParallaxUpperLayer:autoscroll")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-20, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ParallaxBackground/ParallaxLowerLayer:autoscroll")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-30, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Parallax2D:autoscroll")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-100, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Raimo/AnimatedSprite2D:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(40, 14)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Absolutist1:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-21, 332)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Absolutist1:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Kurre:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-84, 338)]
+}
+
+[sub_resource type="Animation" id="Animation_i441d"]
+resource_name = "RaimoBackgroundIdle"
+length = 40.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Raimo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.025, 4, 6.04, 8, 11.67, 12.3048, 13.0148, 13.2448, 13.5148, 15.0548, 17.6333, 23.6483, 25.6083, 29.2783, 39.7333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(693, 325), Vector2(370, 326), Vector2(370, 326), Vector2(-55, 325), Vector2(-55, 325), Vector2(62, 326), Vector2(320, 323), Vector2(350, 308), Vector2(380, 323), Vector2(675, 323), Vector2(693, 325), Vector2(311, 326), Vector2(-55, 325), Vector2(-55, 325), Vector2(675, 323)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Raimo:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.025, 8.43, 17.6333, 26.0383),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Raimo/TireMowerRear:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.025, 4, 6.04, 8, 8.43, 11.67, 12.3048, 13.0148, 13.2448, 13.5148, 15.0548, 17.6333, 23.6483, 25.6083, 26.0383, 29.2783, 29.9131, 30.6231, 30.8531, 31.1231, 39.7883),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(13, 23), Vector2(13, 23), Vector2(13, 23), Vector2(13, 23), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(13, 23), Vector2(13, 23), Vector2(13, 23), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(-12, 24), Vector2(-13.535, 23.027)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Raimo/TireMowerFront:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.025, 4, 6.04, 8, 8.43, 11.67, 12.3048, 13.0148, 13.2448, 13.5148, 15.0548, 17.6333, 23.6483, 25.6083, 26.0383, 29.2783, 29.9131, 30.6231, 30.8531, 31.1231, 39.7883),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-7, 24), Vector2(-7, 24), Vector2(-7, 24), Vector2(-7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(-7, 24), Vector2(-7, 24), Vector2(-7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7, 24), Vector2(7.287, 24)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ParallaxBackground/ParallaxSky:autoscroll")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.025, 7.83, 8.3, 15.4, 17.6333, 26.2, 27.8283, 39.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(10, 0), Vector2(10, 0), Vector2(-10, 0), Vector2(-10, 0), Vector2(10, 0), Vector2(10, 0), Vector2(-10, 0), Vector2(-10, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ParallaxBackground/ParallaxUpperLayer:autoscroll")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.025, 7.83, 8.3, 15.4, 17.6333, 26.2, 27.8283, 39.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(20, 0), Vector2(20, 0), Vector2(-20, 0), Vector2(-20, 0), Vector2(20, 0), Vector2(20, 0), Vector2(-20, 0), Vector2(-20, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ParallaxBackground/ParallaxLowerLayer:autoscroll")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.025, 7.83, 8.3, 15.4, 17.6333, 26.2, 27.8283, 39.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(30, 0), Vector2(30, 0), Vector2(-30, 0), Vector2(-30, 0), Vector2(30, 0), Vector2(30, 0), Vector2(-30, 0), Vector2(-30, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Parallax2D:autoscroll")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.025, 7.83, 8.3, 15.4, 17.6333, 26.2, 27.8283, 39.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(100, 0), Vector2(100, 0), Vector2(-100, 0), Vector2(-100, 0), Vector2(100, 0), Vector2(100, 0), Vector2(-100, 0), Vector2(-100, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Raimo/AnimatedSprite2D:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.025, 8.13333, 8.64111, 15.0786, 17.6333, 25.7417, 26.1, 39.7883, 43.9869),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-41, 13), Vector2(-41, 13), Vector2(40, 13), Vector2(41.913, 13), Vector2(-41, 13), Vector2(-41, 13), Vector2(40, 13), Vector2(36.857, 13), Vector2(41.913, 13)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Absolutist1:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 8.31924, 12.8998, 15.0786, 15.5417, 20.3, 21.5088, 22.6667, 26.2131),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-21, 332), Vector2(-21, 332), Vector2(472, 331), Vector2(782, 325), Vector2(760.969, 325.216), Vector2(760.969, 325.216), Vector2(490, 328), Vector2(490, 328), Vector2(-47, 332)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Absolutist1:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.0333333, 16.8333, 29.9667, 44.3088),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, true, false, false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Absolutist1:flip_h")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 16.8515),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/12/type = "method"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Absolutist1")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.0333333, 21.4333, 22.8667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [&"default", 1.0, false],
+"method": &"play"
+}, {
+"args": [&"attack", 1.0, false],
+"method": &"play"
+}, {
+"args": [&"default", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Kurre:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 26.6346, 39.9057),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-84, 338), Vector2(-84, 338), Vector2(800, 336)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Kurre:visible")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 39.9057),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t1wra"]
+_data = {
+&"RESET": SubResource("Animation_cikbf"),
+&"RaimoBackgroundIdle": SubResource("Animation_i441d")
+}
+
+[node name="LevelMenuBackground" type="Node2D"]
+script = ExtResource("1_qjk2c")
+StageThemeMusic = 1
+LoadLevelAsEmpty = true
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("2_c3vhr")]
+
+[node name="ParallaxSky" parent="ParallaxBackground" index="0"]
+repeat_size = Vector2(960, 0)
+autoscroll = Vector2(-10, 0)
+
+[node name="SkySprite" parent="ParallaxBackground/ParallaxSky" index="0"]
+position = Vector2(480, 180)
+texture = ExtResource("3_dtksx")
+
+[node name="Cloud1" type="Sprite2D" parent="ParallaxBackground/ParallaxSky" index="1"]
+position = Vector2(411, 96)
+texture = ExtResource("4_i441d")
+
+[node name="ParallaxUpperLayer" parent="ParallaxBackground" index="1"]
+autoscroll = Vector2(-20, 0)
+
+[node name="UpperLayerSprite" parent="ParallaxBackground/ParallaxUpperLayer" index="0"]
+visible = false
+texture = ExtResource("4_i441d")
+
+[node name="BackroundForestLake" type="Sprite2D" parent="ParallaxBackground/ParallaxUpperLayer" index="1"]
+position = Vector2(747, 17)
+texture = ExtResource("5_cikbf")
+
+[node name="ParallaxLowerLayer" parent="ParallaxBackground" index="2"]
+autoscroll = Vector2(-30, 0)
+
+[node name="LowerLayerSprite" parent="ParallaxBackground/ParallaxLowerLayer" index="0"]
+position = Vector2(480, 181)
+
+[node name="Background5Trees" type="Sprite2D" parent="ParallaxBackground/ParallaxLowerLayer" index="1"]
+position = Vector2(481, 187)
+texture = ExtResource("6_t1wra")
+
+[node name="Ground" type="Node2D" parent="."]
+visible = false
+
+[node name="GroundBody4" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(3200, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody4"]
+texture = ExtResource("4_dtksx")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody4"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody5" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(4160, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody5"]
+texture = ExtResource("4_dtksx")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody5"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody6" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(5120, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody6"]
+texture = ExtResource("4_dtksx")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody6"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(320, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody"]
+texture = ExtResource("4_dtksx")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody2" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(1280, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody2"]
+texture = ExtResource("4_dtksx")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody2"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody3" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(2240, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody3"]
+texture = ExtResource("4_dtksx")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody3"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="PlayerSpawnPoint" type="Node2D" parent="."]
+position = Vector2(593, 563)
+
+[node name="Raimo" type="AnimatedSprite2D" parent="."]
+position = Vector2(-48, 328)
+sprite_frames = SubResource("SpriteFrames_60nss")
+autoplay = "default"
+frame_progress = 0.589048
+flip_h = true
+
+[node name="TireMowerRear" type="Sprite2D" parent="Raimo"]
+position = Vector2(13, 23)
+texture = ExtResource("9_cikbf")
+
+[node name="TireMowerFront" type="Sprite2D" parent="Raimo"]
+position = Vector2(-7, 24)
+texture = ExtResource("10_t1wra")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Raimo"]
+position = Vector2(40, 14)
+sprite_frames = SubResource("SpriteFrames_mtpfd")
+autoplay = "default"
+frame = 1
+frame_progress = 0.270468
+
+[node name="Absolutist1" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(-21, 332)
+sprite_frames = SubResource("SpriteFrames_eqmkh")
+animation = &"attack"
+autoplay = "default"
+flip_h = true
+
+[node name="Kurre" type="AnimatedSprite2D" parent="."]
+position = Vector2(-84, 338)
+sprite_frames = SubResource("SpriteFrames_ekev6")
+autoplay = "default"
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+scroll_offset = Vector2(101, 1)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(-100, 0)
+
+[node name="Grass" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(483, 339)
+texture = ExtResource("7_ovwos")
+
+[node name="LevelClearedArea" type="Area2D" parent="."]
+position = Vector2(1946, 898)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelClearedArea"]
+position = Vector2(0, 108.5)
+shape = SubResource("RectangleShape2D_d3u4r")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(321, 182)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_t1wra")
+}
+autoplay = "RaimoBackgroundIdle"
+
+[editable path="ParallaxBackground"]

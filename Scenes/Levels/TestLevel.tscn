@@ -1,0 +1,214 @@
+[gd_scene load_steps=9 format=3 uid="uid://dbbxtrtgpl44p"]
+
+[ext_resource type="Script" uid="uid://bgqvfhkup8e2x" path="res://Code/Level/Level.cs" id="1_1mv4x"]
+[ext_resource type="PackedScene" uid="uid://d3er6f025oe6j" path="res://Scenes/Objects/Player/camera.tscn" id="1_7e5cw"]
+[ext_resource type="Texture2D" uid="uid://lr8fodebjt54" path="res://Art/Levels/backroundSky.png" id="1_gyeg4"]
+[ext_resource type="Texture2D" uid="uid://d10wejk13gtpx" path="res://Art/Placeholders/Ground.png" id="1_ss4xl"]
+[ext_resource type="Texture2D" uid="uid://dftc0w17k6woa" path="res://Art/Levels/backroundForestLake.png" id="2_1mv4x"]
+[ext_resource type="Texture2D" uid="uid://swy2ueh3n0oj" path="res://Art/Levels/Cloud1.png" id="3_a7u0l"]
+[ext_resource type="PackedScene" uid="uid://cxshu05dnqleh" path="res://Scenes/Objects/Player/Player.tscn" id="3_iuug4"]
+[ext_resource type="PackedScene" uid="uid://b66o5b061ua1p" path="res://Scenes/Objects/Enemies/EnemyAbsolutist.tscn" id="5_o0omn"]
+
+[node name="TestLevel" type="Node2D"]
+script = ExtResource("1_1mv4x")
+
+[node name="ParallaxBackground" type="Node2D" parent="."]
+
+[node name="ParallaxSky" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(1024, 0)
+
+[node name="BackroundSky" type="Sprite2D" parent="ParallaxBackground/ParallaxSky"]
+position = Vector2(499, 179)
+texture = ExtResource("1_gyeg4")
+
+[node name="ParallaxUpperLayer" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(1565, 166)
+repeat_size = Vector2(600, 0)
+autoscroll = Vector2(-30, 0)
+repeat_times = 4
+
+[node name="Cloud1" type="Sprite2D" parent="ParallaxBackground/ParallaxUpperLayer"]
+position = Vector2(619, -87)
+texture = ExtResource("3_a7u0l")
+
+[node name="ParallaxLowerLayer" type="Parallax2D" parent="ParallaxBackground"]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(1024, 0)
+
+[node name="BackroundForestLake" type="Sprite2D" parent="ParallaxBackground/ParallaxLowerLayer"]
+position = Vector2(504, 179)
+texture = ExtResource("2_1mv4x")
+
+[node name="GroundParts" type="Node2D" parent="."]
+position = Vector2(203, 298)
+
+[node name="Ground9" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(3463, -69)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground9"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground9"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground9" type="StaticBody2D" parent="GroundParts/Ground9" groups=["Ground"]]
+position = Vector2(-2301, -26)
+rotation = -0.638259
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground9/Ground9"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground9/Ground9"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground10" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(3416, -6)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground10"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground10"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground11" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(3023, -5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground11"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground11"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground12" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(3772, -13)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground12"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground12"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground4" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(1123, -1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground4"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground4"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground2" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(393, -1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground2"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground2"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground3" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(749, -7)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground3"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground3"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground5" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(2636, -5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground5"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground5"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground6" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(1906, -5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground6"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground6"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground7" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(1513, -4)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground7"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground7"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Ground8" type="StaticBody2D" parent="GroundParts" groups=["Ground"]]
+position = Vector2(2262, -12)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundParts/Ground8"]
+polygon = PackedVector2Array(18, 8, 146, 7, 216, 33, 215, 68, -217, 68, -217, 13, -166, 1, -133, 1, -68, 12)
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundParts/Ground8"]
+scale = Vector2(2.77215, 2.2619)
+texture = ExtResource("1_ss4xl")
+
+[node name="Player" parent="." instance=ExtResource("3_iuug4")]
+unique_name_in_owner = true
+position = Vector2(53, 266)
+
+[node name="Camera" parent="." node_paths=PackedStringArray("Player") instance=ExtResource("1_7e5cw")]
+position = Vector2(320, 180)
+Player = NodePath("../Player")
+
+[node name="Enemy2" parent="." instance=ExtResource("5_o0omn")]
+position = Vector2(1159, 64)
+
+[node name="ActivationTrigger" parent="Enemy2" index="5"]
+position = Vector2(96, 6)
+
+[node name="Enemy" parent="." instance=ExtResource("5_o0omn")]
+position = Vector2(802, 63)
+
+[node name="ActivationTrigger" parent="Enemy" index="5"]
+position = Vector2(24, 0)
+
+[node name="Enemy3" parent="." instance=ExtResource("5_o0omn")]
+position = Vector2(995, 58)
+
+[node name="ActivationTrigger" parent="Enemy3" index="5"]
+position = Vector2(71, -1)
+
+[node name="ActivationTriggerCollider" parent="Enemy3/ActivationTrigger" index="0"]
+position = Vector2(-214, -43)
+
+[editable path="Enemy2"]
+[editable path="Enemy2/Hitbox"]
+[editable path="Enemy2/DamageComponent"]
+[editable path="Enemy"]
+[editable path="Enemy/Hitbox"]
+[editable path="Enemy/DamageComponent"]
+[editable path="Enemy3"]
+[editable path="Enemy3/Hitbox"]
+[editable path="Enemy3/DamageComponent"]

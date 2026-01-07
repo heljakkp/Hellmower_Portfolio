@@ -1,0 +1,87 @@
+[gd_scene load_steps=12 format=3 uid="uid://mvg0v0fiiynu"]
+
+[ext_resource type="Script" uid="uid://c7yyyqcckjueu" path="res://Code/Objects/Enemies/EnemyGenericBullet.cs" id="1_328w8"]
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="3_2y1ep"]
+[ext_resource type="Texture2D" uid="uid://8d1f8yaefmnb" path="res://Art/Placeholders/leikkuri.rengas_etu.png" id="4_4h6tu"]
+[ext_resource type="Texture2D" uid="uid://btvb1r8blewxq" path="res://Art/Effects/verokarhu_projectile.png" id="5_f4wsv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_328w8"]
+size = Vector2(16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y1ep"]
+atlas = ExtResource("5_f4wsv")
+region = Rect2(0, 0, 17, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h6tu"]
+atlas = ExtResource("5_f4wsv")
+region = Rect2(17, 0, 17, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wfh8"]
+atlas = ExtResource("5_f4wsv")
+region = Rect2(34, 0, 17, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e332l"]
+atlas = ExtResource("5_f4wsv")
+region = Rect2(51, 0, 17, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kylp"]
+atlas = ExtResource("5_f4wsv")
+region = Rect2(68, 0, 17, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ib1ca"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2y1ep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4h6tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wfh8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e332l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kylp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="EnemyTaxBearBullet" type="Node2D"]
+top_level = true
+script = ExtResource("1_328w8")
+
+[node name="Hitbox" type="Area2D" parent="." groups=["Hitbox"]]
+position = Vector2(12, 0)
+collision_layer = 32
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-12, 0)
+shape = SubResource("RectangleShape2D_328w8")
+
+[node name="DamageComponent" parent="." instance=ExtResource("3_2y1ep")]
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 64
+collision_mask = 3
+
+[node name="DamageCollider" parent="DamageComponent/DamageArea" index="0"]
+polygon = PackedVector2Array(-9, 6, -9, -6, 9, -6, 9, 6)
+
+[node name="EnemyGenericBulletSprite" type="Sprite2D" parent="."]
+texture = ExtResource("4_4h6tu")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-5, -5, 10.08, 10.045)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ib1ca")
+autoplay = "default"
+frame_progress = 0.858062
+
+[editable path="DamageComponent"]

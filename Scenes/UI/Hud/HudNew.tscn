@@ -1,0 +1,94 @@
+[gd_scene load_steps=9 format=3 uid="uid://b87miwydvyq3q"]
+
+[ext_resource type="Script" uid="uid://fwukjb3o020g" path="res://Code/UI/Hud.cs" id="1_srvh0"]
+[ext_resource type="Texture2D" uid="uid://74txwljl3sig" path="res://Art/UI/hud_background.png" id="1_v5j1m"]
+[ext_resource type="PackedScene" uid="uid://dp0u3uj5mhury" path="res://Scenes/UI/Hud/HudElementValueDisplayIcon.tscn" id="3_v5j1m"]
+[ext_resource type="Texture2D" uid="uid://cg3kfwqbnupxb" path="res://Art/UI/heart.png" id="4_l47ot"]
+[ext_resource type="PackedScene" uid="uid://ipm6a16mtp44" path="res://Scenes/UI/Hud/HudElementShotgunDisplay.tscn" id="4_yl1cc"]
+[ext_resource type="Texture2D" uid="uid://cyqg272vuhe3r" path="res://Art/UI/skull.png" id="5_ibp0b"]
+[ext_resource type="Script" uid="uid://b10rcxvsvx7jk" path="res://Code/UI/HudElementValueDisplayText.cs" id="5_l47ot"]
+
+[sub_resource type="Theme" id="Theme_qq68b"]
+
+[node name="Hud" type="TextureRect" node_paths=PackedStringArray("_livesDisplay", "_scoreDisplay", "_levelDisplay")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("1_v5j1m")
+script = ExtResource("1_srvh0")
+_livesDisplay = NodePath("LivesDisplay")
+_scoreDisplay = NodePath("ScoreDisplay")
+_levelDisplay = NodePath("LevelDisplay")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme = SubResource("Theme_qq68b")
+
+[node name="LivesDisplay" parent="." instance=ExtResource("3_v5j1m")]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 24.0
+offset_right = 102.0
+offset_bottom = 56.0
+
+[node name="Icon" parent="LivesDisplay" index="0"]
+texture = ExtResource("4_l47ot")
+
+[node name="ScoreDisplay" parent="." instance=ExtResource("3_v5j1m")]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 59.0
+offset_right = 143.0
+offset_bottom = 91.0
+
+[node name="Icon" parent="ScoreDisplay" index="0"]
+texture = ExtResource("5_ibp0b")
+
+[node name="ShotgunDisplay" parent="." instance=ExtResource("4_yl1cc")]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 39.0
+offset_right = 572.0
+offset_bottom = 69.0
+scale = Vector2(1.5, 1.5)
+
+[node name="LevelDisplay" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 35.0
+offset_right = 387.0
+offset_bottom = 85.0
+alignment = 1
+script = ExtResource("5_l47ot")
+
+[node name="Title" type="Label" parent="LevelDisplay"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Circle of Hell"
+
+[node name="Value" type="Label" parent="LevelDisplay"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "xxx"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[editable path="LivesDisplay"]
+[editable path="ScoreDisplay"]

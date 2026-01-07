@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://caif114sttsxb"]
+
+[ext_resource type="Script" uid="uid://bifn1c4ysdf5r" path="res://Code/Objects/Enemies/Enemy.cs" id="1_jixby"]
+[ext_resource type="Texture2D" uid="uid://psief75kig03" path="res://Art/Placeholders/demon_placeholder.png" id="1_m44cs"]
+[ext_resource type="Script" uid="uid://b3futv43nsmka" path="res://Code/Objects/Enemies/EnemyMovement.cs" id="2_m03gb"]
+[ext_resource type="PackedScene" uid="uid://bf6fm7wjs4ey0" path="res://Scenes/Objects/Hitbox.tscn" id="3_bid63"]
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="4_plcko"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jixby"]
+size = Vector2(28, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plcko"]
+size = Vector2(20, 27)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_jixby")
+
+[node name="EnemyMovement" type="Node2D" parent="."]
+script = ExtResource("2_m03gb")
+
+[node name="EnemyBodyCollider" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_jixby")
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("1_m44cs")
+
+[node name="Hitbox" parent="." instance=ExtResource("3_bid63")]
+
+[node name="DamageComponent" parent="." instance=ExtResource("4_plcko")]
+position = Vector2(-126, -4)
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="ActivationTrigger" type="Area2D" parent="."]
+
+[node name="ActivationTriggerCollider" type="CollisionShape2D" parent="ActivationTrigger"]
+shape = SubResource("RectangleShape2D_plcko")
+
+[editable path="DamageComponent"]

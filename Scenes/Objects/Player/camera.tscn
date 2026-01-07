@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3er6f025oe6j"]
+
+[ext_resource type="Script" uid="uid://urevi0ql5ufj" path="res://Code/Objects/CameraControl.cs" id="1_46vck"]
+
+[node name="Camera" type="Node2D"]
+script = ExtResource("1_46vck")
+CameraDeceleration = 5.0
+LeftTolerance = 50.0
+VerticalTolerance = 25.0
+MaxVerticalSpeed = 45.0
+VerticalAcceleration = 3.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="AudioListener2D" type="AudioListener2D" parent="Camera2D"]
+current = true
+
+[node name="BoundaryLeft" type="Node2D" parent="."]
+position = Vector2(-232, 0)
+
+[node name="BoundaryRight" type="Node2D" parent="."]
+position = Vector2(-60, 0)
+
+[node name="BoundaryUp" type="Node2D" parent="."]
+position = Vector2(-152, -68)
+
+[node name="BoundaryDown" type="Node2D" parent="."]
+position = Vector2(-154, 56)

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cwqqt0ylgrocf"]
+
+[ext_resource type="PackedScene" uid="uid://bx0att7mdlb11" path="res://Scenes/UI/MenuPause.tscn" id="1_r2l5j"]
+
+[node name="MenuGameOver" instance=ExtResource("1_r2l5j")]
+
+[node name="Header" parent="MarginContainer/VBoxContainer" index="0"]
+text = "Game Over"
+
+[node name="ButtonBackToGame" parent="MarginContainer/VBoxContainer" index="2"]
+visible = false

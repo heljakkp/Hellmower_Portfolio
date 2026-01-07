@@ -1,0 +1,80 @@
+[gd_scene load_steps=11 format=3 uid="uid://xxd4uq7qgwlk"]
+
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="1_lmt40"]
+[ext_resource type="Script" uid="uid://c7yyyqcckjueu" path="res://Code/Objects/Enemies/EnemyGenericBullet.cs" id="1_qdlri"]
+[ext_resource type="PackedScene" uid="uid://bf6fm7wjs4ey0" path="res://Scenes/Objects/Hitbox.tscn" id="3_xv523"]
+[ext_resource type="Texture2D" uid="uid://btvb1r8blewxq" path="res://Art/Effects/verokarhu_projectile.png" id="4_qdlri"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xv523"]
+atlas = ExtResource("4_qdlri")
+region = Rect2(0, 0, 17, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xrw7"]
+atlas = ExtResource("4_qdlri")
+region = Rect2(17, 0, 17, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8glis"]
+atlas = ExtResource("4_qdlri")
+region = Rect2(34, 0, 17, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqjps"]
+atlas = ExtResource("4_qdlri")
+region = Rect2(68, 0, 17, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ligs"]
+atlas = ExtResource("4_qdlri")
+region = Rect2(51, 0, 17, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hfguk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xv523")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xrw7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8glis")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqjps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ligs")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="EnemyGenericBullet" type="Node2D"]
+script = ExtResource("1_qdlri")
+
+[node name="Hitbox" parent="." instance=ExtResource("3_xv523")]
+position = Vector2(12, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="HitboxCollider" parent="Hitbox" index="0"]
+position = Vector2(-12, 0)
+
+[node name="DamageComponent" parent="." instance=ExtResource("1_lmt40")]
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 4
+collision_mask = 4
+
+[node name="DamageCollider" parent="DamageComponent/DamageArea" index="0"]
+polygon = PackedVector2Array(-8, 6, -8, -6, 8, -6, 8, 6)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-5, -5, 10.08, 10.045)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_hfguk")
+autoplay = "default"
+frame_progress = 0.116849
+
+[editable path="Hitbox"]
+[editable path="DamageComponent"]

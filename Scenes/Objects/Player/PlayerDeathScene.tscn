@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://bhtd2cf4mnhs0"]
+
+[node name="PlayerDeathScene" type="Node2D"]

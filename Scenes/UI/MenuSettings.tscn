@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://d4nvxkmh2a7hy"]
+
+[ext_resource type="PackedScene" uid="uid://dhbj7hv2peip8" path="res://Scenes/UI/Menu.tscn" id="1_ptpw3"]
+[ext_resource type="Script" uid="uid://dnbsg6fuuruy" path="res://Code/UI/MenuSettings.cs" id="2_ine10"]
+[ext_resource type="PackedScene" uid="uid://b7v60fhs1ur2a" path="res://Scenes/UI/Settings/ScrollTabControls.tscn" id="2_xiwt3"]
+[ext_resource type="PackedScene" uid="uid://c6ql2g8m5j170" path="res://Scenes/UI/Settings/ScrollTabAudio.tscn" id="3_rj6ej"]
+[ext_resource type="PackedScene" uid="uid://0vyw0rynbi4t" path="res://Scenes/UI/Settings/ScrollTabVideo.tscn" id="4_rj6ej"]
+
+[node name="MenuSettings" node_paths=PackedStringArray("_audioTab", "_videoTab", "_btnBack") instance=ExtResource("1_ptpw3")]
+script = ExtResource("2_ine10")
+_audioTab = NodePath("MarginContainer/VBoxContainer/TabContainer/Audio")
+_videoTab = NodePath("MarginContainer/VBoxContainer/TabContainer/Video")
+_btnBack = NodePath("MarginContainer/VBoxContainer/ButtonBack")
+
+[node name="Header" parent="MarginContainer/VBoxContainer" index="0"]
+text = "Settings"
+
+[node name="HSeparator" parent="MarginContainer/VBoxContainer" index="1"]
+visible = false
+
+[node name="TabContainer" type="TabContainer" parent="MarginContainer/VBoxContainer" index="2"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+current_tab = 0
+
+[node name="Controls" parent="MarginContainer/VBoxContainer/TabContainer" index="1" instance=ExtResource("2_xiwt3")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Audio" parent="MarginContainer/VBoxContainer/TabContainer" index="2" instance=ExtResource("3_rj6ej")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Video" parent="MarginContainer/VBoxContainer/TabContainer" index="3" instance=ExtResource("4_rj6ej")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="HSeparator2" parent="MarginContainer/VBoxContainer" index="3"]
+visible = false
+
+[node name="ButtonBack" type="Button" parent="MarginContainer/VBoxContainer" index="4"]
+layout_mode = 2
+text = "Back"

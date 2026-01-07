@@ -1,0 +1,298 @@
+[gd_scene load_steps=25 format=3 uid="uid://nf1pojl8adaq"]
+
+[ext_resource type="Script" uid="uid://bgqvfhkup8e2x" path="res://Code/Level/Level.cs" id="1_2hhi4"]
+[ext_resource type="PackedScene" uid="uid://bifd7kqwbegq" path="res://Scenes/Levels/LevelComponents/ParallaxBackground.tscn" id="2_agfdu"]
+[ext_resource type="Texture2D" uid="uid://dfvsqts4yelv0" path="res://Art/Levels/background_level1.png" id="3_d7gg6"]
+[ext_resource type="PackedScene" uid="uid://d3er6f025oe6j" path="res://Scenes/Objects/Player/camera.tscn" id="4_1us0t"]
+[ext_resource type="Script" uid="uid://eiy0tae2arcm" path="res://Code/Level/GroundSegment.cs" id="5_hy6wf"]
+[ext_resource type="Texture2D" uid="uid://cubmvwqt06yud" path="res://Art/Levels/flesh2.png" id="6_bvsh1"]
+[ext_resource type="PackedScene" uid="uid://bvntohnmh8jt7" path="res://Scenes/Levels/LevelComponents/EnemySegment.tscn" id="7_6t0vn"]
+[ext_resource type="Texture2D" uid="uid://b6nwi0gdnae8w" path="res://Art/Levels/Intro/bortaali.png" id="7_agfdu"]
+[ext_resource type="Texture2D" uid="uid://c3q5cau21aob8" path="res://Art/Levels/Intro/bortaali_top.png" id="8_d7gg6"]
+[ext_resource type="PackedScene" uid="uid://b66o5b061ua1p" path="res://Scenes/Objects/Enemies/EnemyAbsolutist.tscn" id="10_eyf00"]
+[ext_resource type="PackedScene" uid="uid://kuvim1xpothv" path="res://Scenes/Objects/Enemies/EnemyTaxBear.tscn" id="11_34e73"]
+[ext_resource type="PackedScene" uid="uid://04sjjok3fn0" path="res://Scenes/Objects/Enemies/EnemyWailingWall.tscn" id="12_68v1p"]
+[ext_resource type="PackedScene" uid="uid://dnlloi3eu46u5" path="res://Scenes/Objects/Enemies/EnemyDroppingDouchebag.tscn" id="13_eyf00"]
+[ext_resource type="Script" uid="uid://dbb4ahpry60sf" path="res://Code/Level/Kurre.cs" id="14_68v1p"]
+[ext_resource type="Texture2D" uid="uid://2c1al0u2ooi7" path="res://Art/Levels/Intro/kurre.png" id="15_konwh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57lp3"]
+size = Vector2(176, 337)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjygj"]
+atlas = ExtResource("15_konwh")
+region = Rect2(0, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajd6o"]
+atlas = ExtResource("15_konwh")
+region = Rect2(80, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dur7i"]
+atlas = ExtResource("15_konwh")
+region = Rect2(160, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lp0h1"]
+atlas = ExtResource("15_konwh")
+region = Rect2(240, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3o4m1"]
+atlas = ExtResource("15_konwh")
+region = Rect2(320, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxovo"]
+atlas = ExtResource("15_konwh")
+region = Rect2(400, 0, 80, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4psah"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjygj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajd6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dur7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lp0h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3o4m1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxovo")
+}],
+"loop": true,
+"name": &"run",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4j28p"]
+size = Vector2(10, 389)
+
+[node name="Level5" type="Node2D"]
+script = ExtResource("1_2hhi4")
+DisplayName = "IX"
+StageThemeMusic = 11
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("2_agfdu")]
+
+[node name="ParallaxSky" parent="ParallaxBackground" index="0"]
+repeat_size = Vector2(960, 0)
+
+[node name="SkySprite" parent="ParallaxBackground/ParallaxSky" index="0"]
+position = Vector2(480, 180)
+texture = ExtResource("3_d7gg6")
+
+[node name="PlayerSpawnPoint" type="Node2D" parent="."]
+position = Vector2(145, 279)
+
+[node name="Camera" parent="." instance=ExtResource("4_1us0t")]
+position = Vector2(1006, 245)
+RightTolerance = 100.0
+
+[node name="LevelClearedArea" type="Area2D" parent="."]
+position = Vector2(13299, -304)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelClearedArea"]
+position = Vector2(-158, 478.5)
+shape = SubResource("RectangleShape2D_57lp3")
+
+[node name="GroundSegment" type="StaticBody2D" parent="." groups=["Ground"]]
+position = Vector2(199, 427)
+script = ExtResource("5_hy6wf")
+
+[node name="Polygon2D" type="Polygon2D" parent="GroundSegment"]
+texture_repeat = 2
+texture = ExtResource("6_bvsh1")
+polygon = PackedVector2Array(-4, -114, 133, -103, 218, -103, 268, -101, 327, -106, 388, -106, 478, -93, 587, -105, 833, -124, 1029, -126, 1304, -92, 1646, -112, 2057, -107, 2602, -125, 3354, -92, 4642, -143, 5238, -187, 5997, -209, 6486, -165, 6764, -101, 7096, -150, 7421, -153, 8555, -80, 13312, -99, 13011, 268, 10575, 95, 7501, 113, 6679, 139, 5181, 79, 3434, 102, 1667, 55, 1101, 45, 566.595, 63.8175, 18.9363, 120.903, -238, 31, -210, -102, -120, -121)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundSegment"]
+polygon = PackedVector2Array(-4, -114, 133, -103, 218, -103, 268, -101, 327, -106, 388, -106, 478, -93, 587, -105, 833, -124, 1029, -126, 1304, -92, 1646, -112, 2057, -107, 2602, -125, 3354, -92, 4642, -143, 5238, -187, 5997, -209, 6486, -165, 6764, -101, 7096, -150, 7421, -153, 8555, -80, 13312, -99, 13011, 268, 10575, 95, 7501, 113, 6679, 139, 5181, 79, 3434, 102, 1667, 55, 1101, 45, 566.595, 63.8175, 18.9363, 120.903, -238, 31, -210, -102, -120, -121)
+
+[node name="Bortaali" type="Sprite2D" parent="."]
+position = Vector2(12955, 236)
+texture = ExtResource("7_agfdu")
+
+[node name="BortaaliTop" type="Sprite2D" parent="Bortaali"]
+z_index = 3
+position = Vector2(14, 0)
+texture = ExtResource("8_d7gg6")
+
+[node name="EnemySegment" parent="." instance=ExtResource("7_6t0vn")]
+position = Vector2(2300, 42)
+
+[node name="ExitCheckPoint" parent="EnemySegment" index="1"]
+position = Vector2(1132, 200)
+
+[node name="EnemyAbsolutist" parent="EnemySegment/Enemies" index="0" instance=ExtResource("10_eyf00")]
+position = Vector2(-120, 236)
+
+[node name="EnemyAbsolutist2" parent="EnemySegment/Enemies" index="1" instance=ExtResource("10_eyf00")]
+position = Vector2(-33, 237)
+
+[node name="EnemyAbsolutist3" parent="EnemySegment/Enemies" index="2" instance=ExtResource("10_eyf00")]
+position = Vector2(63, 238)
+
+[node name="EnemyAbsolutist4" parent="EnemySegment/Enemies" index="3" instance=ExtResource("10_eyf00")]
+position = Vector2(152, 238)
+
+[node name="EnemyAbsolutist5" parent="EnemySegment/Enemies" index="4" instance=ExtResource("10_eyf00")]
+position = Vector2(260, 234)
+
+[node name="EnemyAbsolutist6" parent="EnemySegment/Enemies" index="5" instance=ExtResource("10_eyf00")]
+position = Vector2(368, 231)
+
+[node name="EnemyAbsolutist7" parent="EnemySegment/Enemies" index="6" instance=ExtResource("10_eyf00")]
+position = Vector2(468, 227)
+
+[node name="EnemyAbsolutist8" parent="EnemySegment/Enemies" index="7" instance=ExtResource("10_eyf00")]
+position = Vector2(557, 225)
+
+[node name="EnemyAbsolutist9" parent="EnemySegment/Enemies" index="8" instance=ExtResource("10_eyf00")]
+position = Vector2(642, 222)
+
+[node name="EnemyAbsolutist10" parent="EnemySegment/Enemies" index="9" instance=ExtResource("10_eyf00")]
+position = Vector2(713, 222)
+
+[node name="EnemyAbsolutist11" parent="EnemySegment/Enemies" index="10" instance=ExtResource("10_eyf00")]
+position = Vector2(790, 224)
+
+[node name="EnemyAbsolutist12" parent="EnemySegment/Enemies" index="11" instance=ExtResource("10_eyf00")]
+position = Vector2(864, 228)
+
+[node name="EnemySegment2" parent="." instance=ExtResource("7_6t0vn")]
+position = Vector2(4508, 42)
+
+[node name="ExitCheckPoint" parent="EnemySegment2" index="1"]
+position = Vector2(1553, 155)
+
+[node name="EnemyTaxBear" parent="EnemySegment2/Enemies" index="0" instance=ExtResource("11_34e73")]
+position = Vector2(-267, 215)
+
+[node name="EnemyWailingWall" parent="EnemySegment2/Enemies" index="1" instance=ExtResource("12_68v1p")]
+position = Vector2(-181, 216)
+
+[node name="EnemyTaxBear2" parent="EnemySegment2/Enemies" index="2" instance=ExtResource("11_34e73")]
+position = Vector2(135, 197)
+
+[node name="EnemyWailingWall2" parent="EnemySegment2/Enemies" index="3" instance=ExtResource("12_68v1p")]
+position = Vector2(252, 202)
+
+[node name="EnemyTaxBear3" parent="EnemySegment2/Enemies" index="4" instance=ExtResource("11_34e73")]
+position = Vector2(831, 161)
+
+[node name="EnemyTaxBear4" parent="EnemySegment2/Enemies" index="5" instance=ExtResource("11_34e73")]
+position = Vector2(984, 150)
+
+[node name="EnemyTaxBear5" parent="EnemySegment2/Enemies" index="6" instance=ExtResource("11_34e73")]
+position = Vector2(1121, 139)
+
+[node name="EnemyTaxBear6" parent="EnemySegment2/Enemies" index="7" instance=ExtResource("11_34e73")]
+position = Vector2(1244, 138)
+
+[node name="EnemySegment3" parent="." instance=ExtResource("7_6t0vn")]
+position = Vector2(7211, 55)
+
+[node name="ExitCheckPoint" parent="EnemySegment3" index="1"]
+position = Vector2(965, 177)
+
+[node name="DroppingDouchebag" parent="EnemySegment3/Enemies" index="0" instance=ExtResource("13_eyf00")]
+position = Vector2(-169, 33)
+HasBomb = true
+
+[node name="DroppingDouchebag2" parent="EnemySegment3/Enemies" index="1" instance=ExtResource("13_eyf00")]
+position = Vector2(-40, 32)
+HasBomb = true
+
+[node name="DroppingDouchebag3" parent="EnemySegment3/Enemies" index="2" instance=ExtResource("13_eyf00")]
+position = Vector2(110, 38)
+HasBomb = true
+
+[node name="DroppingDouchebag4" parent="EnemySegment3/Enemies" index="3" instance=ExtResource("13_eyf00")]
+position = Vector2(263, 10)
+HasBomb = true
+
+[node name="DroppingDouchebag5" parent="EnemySegment3/Enemies" index="4" instance=ExtResource("13_eyf00")]
+position = Vector2(393, 79)
+HasBomb = true
+
+[node name="DroppingDouchebag6" parent="EnemySegment3/Enemies" index="5" instance=ExtResource("13_eyf00")]
+position = Vector2(558, 4)
+HasBomb = true
+
+[node name="DroppingDouchebag7" parent="EnemySegment3/Enemies" index="6" instance=ExtResource("13_eyf00")]
+position = Vector2(693, 85)
+HasBomb = true
+
+[node name="EnemySegment4" parent="." instance=ExtResource("7_6t0vn")]
+position = Vector2(9442, 27)
+
+[node name="ExitCheckPoint" parent="EnemySegment4" index="1"]
+position = Vector2(1977, 216)
+
+[node name="DroppingDouchebag" parent="EnemySegment4/Enemies" index="0" instance=ExtResource("13_eyf00")]
+position = Vector2(-145, 131)
+TargetsPlayer = true
+
+[node name="DroppingDouchebag2" parent="EnemySegment4/Enemies" index="1" instance=ExtResource("13_eyf00")]
+position = Vector2(133, 136)
+TargetsPlayer = true
+
+[node name="DroppingDouchebag3" parent="EnemySegment4/Enemies" index="2" instance=ExtResource("13_eyf00")]
+position = Vector2(406, 128)
+TargetsPlayer = true
+
+[node name="DroppingDouchebag4" parent="EnemySegment4/Enemies" index="3" instance=ExtResource("13_eyf00")]
+position = Vector2(645, 139)
+TargetsPlayer = true
+
+[node name="DroppingDouchebag5" parent="EnemySegment4/Enemies" index="4" instance=ExtResource("13_eyf00")]
+position = Vector2(918, 139)
+TargetsPlayer = true
+
+[node name="DroppingDouchebag6" parent="EnemySegment4/Enemies" index="5" instance=ExtResource("13_eyf00")]
+position = Vector2(1155, 142)
+TargetsPlayer = true
+
+[node name="DroppingDouchebag7" parent="EnemySegment4/Enemies" index="6" instance=ExtResource("13_eyf00")]
+position = Vector2(1431, 137)
+TargetsPlayer = true
+
+[node name="DroppingDouchebag8" parent="EnemySegment4/Enemies" index="7" instance=ExtResource("13_eyf00")]
+position = Vector2(1736, 130)
+TargetsPlayer = true
+
+[node name="Kurre" type="Node2D" parent="." node_paths=PackedStringArray("_trigger", "_sprite", "_endPoint")]
+position = Vector2(12441, 319)
+script = ExtResource("14_68v1p")
+_trigger = NodePath("Trigger")
+_sprite = NodePath("KurreSprite")
+_endPoint = NodePath("../EndPoint")
+
+[node name="KurreSprite" type="AnimatedSprite2D" parent="Kurre"]
+sprite_frames = SubResource("SpriteFrames_4psah")
+animation = &"run"
+autoplay = "run"
+
+[node name="Trigger" type="Area2D" parent="Kurre"]
+position = Vector2(-691, -79)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kurre/Trigger"]
+position = Vector2(5, 0)
+shape = SubResource("RectangleShape2D_4j28p")
+
+[node name="EndPoint" type="Node2D" parent="."]
+position = Vector2(13020, 293)
+
+[editable path="ParallaxBackground"]
+[editable path="EnemySegment"]
+[editable path="EnemySegment2"]
+[editable path="EnemySegment3"]
+[editable path="EnemySegment4"]

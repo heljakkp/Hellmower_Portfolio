@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bf6fm7wjs4ey0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m44cs"]
+size = Vector2(26, 29)
+
+[node name="Hitbox" type="Area2D" groups=["Hitbox"]]
+
+[node name="HitboxCollider" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_m44cs")

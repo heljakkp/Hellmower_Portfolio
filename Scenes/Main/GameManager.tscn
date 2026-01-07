@@ -1,0 +1,16 @@
+[gd_scene load_steps=5 format=3 uid="uid://tbs3tjix0jy0"]
+
+[ext_resource type="Script" uid="uid://bbmvd0khk0wrn" path="res://Code/Main/GameManager.cs" id="1_7mqh8"]
+[ext_resource type="PackedScene" uid="uid://d0aobvbnhtp3o" path="res://Scenes/Main/UiManager.tscn" id="2_4gfhc"]
+[ext_resource type="PackedScene" uid="uid://cqp1yu532y6j0" path="res://Scenes/Main/LevelManager.tscn" id="4_hehf3"]
+[ext_resource type="PackedScene" uid="uid://dd4hwbp6yx877" path="res://Scenes/Main/SaveManager.tscn" id="5_lcvlj"]
+
+[node name="GameManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_7mqh8")
+
+[node name="SaveManager" parent="." instance=ExtResource("5_lcvlj")]
+
+[node name="UiManager" parent="." instance=ExtResource("2_4gfhc")]
+
+[node name="LevelManager" parent="." instance=ExtResource("4_hehf3")]

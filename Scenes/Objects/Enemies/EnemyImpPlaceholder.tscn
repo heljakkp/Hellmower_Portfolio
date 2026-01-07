@@ -1,0 +1,112 @@
+[gd_scene load_steps=13 format=3 uid="uid://4qa7mcm3fr14"]
+
+[ext_resource type="Script" uid="uid://bifn1c4ysdf5r" path="res://Code/Objects/Enemies/Enemy.cs" id="1_g87qy"]
+[ext_resource type="Texture2D" uid="uid://psief75kig03" path="res://Art/Placeholders/demon_placeholder.png" id="2_jkqad"]
+[ext_resource type="Script" uid="uid://cyl64dd6aj15o" path="res://Code/Objects/Enemies/EnemyMovementAbsolutist.cs" id="3_etqbb"]
+[ext_resource type="PackedScene" uid="uid://bf6fm7wjs4ey0" path="res://Scenes/Objects/Hitbox.tscn" id="4_w16mq"]
+[ext_resource type="PackedScene" uid="uid://bfxsfjwad35tj" path="res://Scenes/Objects/DamageComponent.tscn" id="5_hddq5"]
+[ext_resource type="Texture2D" uid="uid://8d1f8yaefmnb" path="res://Art/Placeholders/leikkuri.rengas_etu.png" id="6_tq7pa"]
+[ext_resource type="AudioStream" uid="uid://vhqcaw4rkhf3" path="res://Audio/SFX/sfx3.mp3" id="7_boi0o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jixby"]
+size = Vector2(28, 30)
+
+[sub_resource type="Animation" id="Animation_u70ef"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -41)]
+}
+
+[sub_resource type="Animation" id="Animation_x5mr4"]
+resource_name = "impWeaponAnimatin"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.566667, 1.46667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1, -41), Vector2(-28, -27), Vector2(-42, -5), Vector2(-15, -40), Vector2(0, -41)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vsvw2"]
+_data = {
+&"RESET": SubResource("Animation_u70ef"),
+&"impWeaponAnimation": SubResource("Animation_x5mr4")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plcko"]
+size = Vector2(20, 263.25)
+
+[node name="EnemyImp" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_g87qy")
+
+[node name="EnemyBodyCollider" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_jixby")
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("2_jkqad")
+
+[node name="EnemyMovement" type="Node2D" parent="."]
+script = ExtResource("3_etqbb")
+
+[node name="Hitbox" parent="." instance=ExtResource("4_w16mq")]
+
+[node name="DamageComponent" parent="." instance=ExtResource("5_hddq5")]
+position = Vector2(-1, -41)
+
+[node name="DamageArea" parent="DamageComponent" index="0"]
+collision_layer = 4
+collision_mask = 4
+
+[node name="DamageCollider" parent="DamageComponent/DamageArea" index="0"]
+position = Vector2(4, -19)
+scale = Vector2(1, 1.58456)
+polygon = PackedVector2Array(-33, 20.1949, -37, 13.884, -29, 6.3109, -19, 6.94199, -14, 13.884, -19, 20.1949)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DamageComponent"]
+libraries = {
+&"": SubResource("AnimationLibrary_vsvw2")
+}
+autoplay = "impWeaponAnimation"
+
+[node name="Leikkuri_rengasEtu" type="Sprite2D" parent="DamageComponent"]
+position = Vector2(-22, 3)
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("6_tq7pa")
+
+[node name="ActivationTrigger" type="Area2D" parent="."]
+position = Vector2(-193, -1)
+collision_layer = 0
+collision_mask = 2
+
+[node name="ActivationTriggerCollider" type="CollisionShape2D" parent="ActivationTrigger"]
+position = Vector2(-124, -44)
+shape = SubResource("RectangleShape2D_plcko")
+
+[node name="EnemyLaughPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_boi0o")
+volume_db = -3.0
+max_distance = 550.0
+panning_strength = 2.0
+
+[editable path="Hitbox"]
+[editable path="DamageComponent"]

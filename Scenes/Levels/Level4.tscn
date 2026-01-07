@@ -1,0 +1,262 @@
+[gd_scene load_steps=16 format=3 uid="uid://bmeu8evxltrpn"]
+
+[ext_resource type="Script" uid="uid://bgqvfhkup8e2x" path="res://Code/Level/Level.cs" id="1_rl5px"]
+[ext_resource type="PackedScene" uid="uid://bifd7kqwbegq" path="res://Scenes/Levels/LevelComponents/ParallaxBackground.tscn" id="2_inj8u"]
+[ext_resource type="Texture2D" uid="uid://dfvsqts4yelv0" path="res://Art/Levels/background_level1.png" id="3_xp8yv"]
+[ext_resource type="PackedScene" uid="uid://d3er6f025oe6j" path="res://Scenes/Objects/Player/camera.tscn" id="4_bfawm"]
+[ext_resource type="Script" uid="uid://eiy0tae2arcm" path="res://Code/Level/GroundSegment.cs" id="5_ca5bt"]
+[ext_resource type="Texture2D" uid="uid://cubmvwqt06yud" path="res://Art/Levels/flesh2.png" id="6_7f72b"]
+[ext_resource type="PackedScene" uid="uid://djde2kf85har1" path="res://Scenes/Levels/LevelComponents/PlayerUpgradeEnabler.tscn" id="7_7f72b"]
+[ext_resource type="PackedScene" uid="uid://bvntohnmh8jt7" path="res://Scenes/Levels/LevelComponents/EnemySegment.tscn" id="8_613b2"]
+[ext_resource type="Texture2D" uid="uid://bkro8xrobbt8x" path="res://Art/Levels/hand.png" id="8_l5kak"]
+[ext_resource type="PackedScene" uid="uid://kuvim1xpothv" path="res://Scenes/Objects/Enemies/EnemyTaxBear.tscn" id="9_fsn6e"]
+[ext_resource type="PackedScene" uid="uid://dnlloi3eu46u5" path="res://Scenes/Objects/Enemies/EnemyDroppingDouchebag.tscn" id="10_l5kak"]
+[ext_resource type="PackedScene" uid="uid://04sjjok3fn0" path="res://Scenes/Objects/Enemies/EnemyWailingWall.tscn" id="11_1u1uf"]
+[ext_resource type="PackedScene" uid="uid://b66o5b061ua1p" path="res://Scenes/Objects/Enemies/EnemyAbsolutist.tscn" id="12_613b2"]
+[ext_resource type="PackedScene" uid="uid://md5tbpynjoiw" path="res://Scenes/Levels/LevelComponents/MusicSwitcher.tscn" id="13_fsn6e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57lp3"]
+size = Vector2(781, 214)
+
+[node name="Level4" type="Node2D"]
+script = ExtResource("1_rl5px")
+DisplayName = "VII - VIII"
+StageThemeMusic = 9
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("2_inj8u")]
+
+[node name="ParallaxSky" parent="ParallaxBackground" index="0"]
+repeat_size = Vector2(960, 0)
+
+[node name="SkySprite" parent="ParallaxBackground/ParallaxSky" index="0"]
+position = Vector2(480, 180)
+texture = ExtResource("3_xp8yv")
+
+[node name="PlayerSpawnPoint" type="Node2D" parent="."]
+position = Vector2(197, 219)
+
+[node name="Camera" parent="." instance=ExtResource("4_bfawm")]
+position = Vector2(1006, 245)
+RightTolerance = 100.0
+
+[node name="LevelClearedArea" type="Area2D" parent="."]
+position = Vector2(9173, 166)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelClearedArea"]
+position = Vector2(-66.5, 540)
+shape = SubResource("RectangleShape2D_57lp3")
+
+[node name="GroundSegment" type="StaticBody2D" parent="." groups=["Ground"]]
+position = Vector2(199, 427)
+script = ExtResource("5_ca5bt")
+
+[node name="Polygon2D" type="Polygon2D" parent="GroundSegment"]
+texture_repeat = 2
+texture = ExtResource("6_7f72b")
+polygon = PackedVector2Array(-4, -114, 133, -103, 218, -103, 268, -101, 327, -106, 388, -106, 478, -93, 587, -105, 833, -124, 1029, -126, 1304, -92, 1764, -177, 2119, -136, 2602, -125, 3312, -167, 3381, -162, 4347, -152, 4642, -143, 5111, -119, 5780, -133, 6401, -133, 6767, -115, 7074, -164, 7421, -153, 8555, -80, 8684, -97, 8642, 115, 7501, 113, 6679, 139, 5181, 79, 3434, 102, 1667, 55, 1101, 45, 566.595, 63.8175, 18.9363, 120.903, -238, 31, -210, -102, -120, -121)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GroundSegment"]
+polygon = PackedVector2Array(-4, -114, 133, -103, 218, -103, 268, -101, 327, -106, 388, -106, 478, -93, 587, -105, 833, -124, 1029, -126, 1304, -92, 1764, -177, 2119, -136, 2602, -125, 3312, -167, 3381, -162, 4347, -152, 4642, -143, 5111, -119, 5780, -133, 6401, -133, 6767, -115, 7074, -164, 7421, -153, 8555, -80, 8684, -97, 8642, 115, 7501, 113, 6679, 139, 5181, 79, 3434, 102, 1667, 55, 1101, 45, 566.595, 63.8175, 18.9363, 120.903, -238, 31, -210, -102, -120, -121)
+
+[node name="PlayerUpgradeEnabler" parent="." instance=ExtResource("7_7f72b")]
+position = Vector2(423, 285)
+_key = 4
+
+[node name="Sprite2D" parent="PlayerUpgradeEnabler" index="0"]
+texture = ExtResource("8_l5kak")
+
+[node name="UpgradeLabel" parent="PlayerUpgradeEnabler/CanvasLayer" index="0"]
+text = "RIP, MAIM, DESTROY!
+
+\"RMB / H\"
+Gamepad: \"Top Action\""
+
+[node name="EnemySegment" parent="." instance=ExtResource("8_613b2")]
+position = Vector2(1575, 0)
+
+[node name="EnemyTaxBear" parent="EnemySegment/Enemies" index="0" instance=ExtResource("9_fsn6e")]
+position = Vector2(-399, 247)
+
+[node name="EnemyTaxBear2" parent="EnemySegment/Enemies" index="1" instance=ExtResource("9_fsn6e")]
+position = Vector2(-67, 257)
+
+[node name="DroppingDouchebag" parent="EnemySegment/Enemies" index="2" instance=ExtResource("10_l5kak")]
+position = Vector2(8, 106)
+TargetsPlayer = true
+
+[node name="ActivationTrigger" parent="EnemySegment/Enemies/DroppingDouchebag" index="3"]
+position = Vector2(-173, 80)
+
+[node name="DroppingDouchebag2" parent="EnemySegment/Enemies" index="3" instance=ExtResource("10_l5kak")]
+position = Vector2(-32, 136)
+TargetsPlayer = true
+
+[node name="ActivationTrigger" parent="EnemySegment/Enemies/DroppingDouchebag2" index="3"]
+position = Vector2(-134, 70)
+
+[node name="DroppingDouchebag5" parent="EnemySegment/Enemies" index="4" instance=ExtResource("10_l5kak")]
+position = Vector2(-58, 165)
+TargetsPlayer = true
+
+[node name="ActivationTriggerCollider" parent="EnemySegment/Enemies/DroppingDouchebag5/ActivationTrigger" index="0"]
+position = Vector2(-260, 33)
+
+[node name="EnemyWailingWall" parent="EnemySegment/Enemies" index="5" instance=ExtResource("11_1u1uf")]
+position = Vector2(-177, 251)
+
+[node name="DroppingDouchebag3" parent="EnemySegment/Enemies" index="6" instance=ExtResource("10_l5kak")]
+position = Vector2(312, 130)
+HasBomb = true
+
+[node name="DroppingDouchebag4" parent="EnemySegment/Enemies" index="7" instance=ExtResource("10_l5kak")]
+position = Vector2(415, 176)
+TargetsPlayer = true
+
+[node name="EnemySegment2" parent="." instance=ExtResource("8_613b2")]
+position = Vector2(3185, -45)
+
+[node name="ExitCheckPoint" parent="EnemySegment2" index="1"]
+position = Vector2(1707, 269)
+
+[node name="EnemyAbsolutist" parent="EnemySegment2/Enemies" index="0" instance=ExtResource("12_613b2")]
+position = Vector2(-176, 306)
+
+[node name="EnemyAbsolutist2" parent="EnemySegment2/Enemies" index="1" instance=ExtResource("12_613b2")]
+position = Vector2(-118, 303)
+
+[node name="EnemyAbsolutist3" parent="EnemySegment2/Enemies" index="2" instance=ExtResource("12_613b2")]
+position = Vector2(-45, 297)
+
+[node name="EnemyTaxBear" parent="EnemySegment2/Enemies" index="3" instance=ExtResource("9_fsn6e")]
+position = Vector2(-90, 282)
+
+[node name="EnemyWailingWall" parent="EnemySegment2/Enemies" index="4" instance=ExtResource("11_1u1uf")]
+position = Vector2(68, 280)
+
+[node name="DroppingDouchebag" parent="EnemySegment2/Enemies" index="5" instance=ExtResource("10_l5kak")]
+position = Vector2(411, 132)
+HasBomb = true
+
+[node name="DroppingDouchebag2" parent="EnemySegment2/Enemies" index="6" instance=ExtResource("10_l5kak")]
+position = Vector2(508, 132)
+HasBomb = true
+
+[node name="DroppingDouchebag3" parent="EnemySegment2/Enemies" index="7" instance=ExtResource("10_l5kak")]
+position = Vector2(593, 134)
+HasBomb = true
+
+[node name="EnemyAbsolutist4" parent="EnemySegment2/Enemies" index="8" instance=ExtResource("12_613b2")]
+position = Vector2(562, 270)
+
+[node name="EnemyAbsolutist5" parent="EnemySegment2/Enemies" index="9" instance=ExtResource("12_613b2")]
+position = Vector2(634, 271)
+
+[node name="EnemyAbsolutist6" parent="EnemySegment2/Enemies" index="10" instance=ExtResource("12_613b2")]
+position = Vector2(699, 272)
+
+[node name="EnemyWailingWall2" parent="EnemySegment2/Enemies" index="11" instance=ExtResource("11_1u1uf")]
+position = Vector2(875, 261)
+
+[node name="EnemyWailingWall3" parent="EnemySegment2/Enemies" index="12" instance=ExtResource("11_1u1uf")]
+position = Vector2(1242, 266)
+
+[node name="EnemyWailingWall4" parent="EnemySegment2/Enemies" index="13" instance=ExtResource("11_1u1uf")]
+position = Vector2(1443, 266)
+
+[node name="DroppingDouchebag4" parent="EnemySegment2/Enemies" index="14" instance=ExtResource("10_l5kak")]
+position = Vector2(1282, 141)
+HasBomb = true
+
+[node name="DroppingDouchebag5" parent="EnemySegment2/Enemies" index="15" instance=ExtResource("10_l5kak")]
+position = Vector2(1449, 145)
+HasBomb = true
+
+[node name="DroppingDouchebag6" parent="EnemySegment2/Enemies" index="16" instance=ExtResource("10_l5kak")]
+position = Vector2(1646, 185)
+HasBomb = true
+
+[node name="DroppingDouchebag7" parent="EnemySegment2/Enemies" index="17" instance=ExtResource("10_l5kak")]
+position = Vector2(1752, 190)
+HasBomb = true
+
+[node name="MusicSwitcher" parent="." instance=ExtResource("13_fsn6e")]
+position = Vector2(5049, 232)
+MusicTheme = 10
+_fromMusic = 9
+_toMusic = 10
+
+[node name="EnemySegment3" parent="." instance=ExtResource("8_613b2")]
+position = Vector2(6089, -15)
+
+[node name="EnemyAbsolutist" parent="EnemySegment3/Enemies" index="0" instance=ExtResource("12_613b2")]
+position = Vector2(-151, 273)
+
+[node name="EnemyTaxBear" parent="EnemySegment3/Enemies" index="1" instance=ExtResource("9_fsn6e")]
+position = Vector2(-51, 255)
+
+[node name="DroppingDouchebag" parent="EnemySegment3/Enemies" index="2" instance=ExtResource("10_l5kak")]
+position = Vector2(139, 53)
+TargetsPlayer = true
+DivingDistance = 250.0
+
+[node name="DroppingDouchebag2" parent="EnemySegment3/Enemies" index="3" instance=ExtResource("10_l5kak")]
+position = Vector2(362, 56)
+TargetsPlayer = true
+DivingDistance = 250.0
+
+[node name="EnemySegment4" parent="." instance=ExtResource("8_613b2")]
+position = Vector2(7567, 6)
+
+[node name="ExitCheckPoint" parent="EnemySegment4" index="1"]
+position = Vector2(1197, 188)
+
+[node name="DroppingDouchebag" parent="EnemySegment4/Enemies" index="0" instance=ExtResource("10_l5kak")]
+position = Vector2(-209, 88)
+HasBomb = true
+
+[node name="DroppingDouchebag2" parent="EnemySegment4/Enemies" index="1" instance=ExtResource("10_l5kak")]
+position = Vector2(410, 88)
+HasBomb = true
+
+[node name="DroppingDouchebag3" parent="EnemySegment4/Enemies" index="2" instance=ExtResource("10_l5kak")]
+position = Vector2(558, 87)
+HasBomb = true
+
+[node name="DroppingDouchebag4" parent="EnemySegment4/Enemies" index="3" instance=ExtResource("10_l5kak")]
+position = Vector2(699, 86)
+HasBomb = true
+
+[node name="DroppingDouchebag5" parent="EnemySegment4/Enemies" index="4" instance=ExtResource("10_l5kak")]
+position = Vector2(830, 91)
+HasBomb = true
+
+[node name="DroppingDouchebag6" parent="EnemySegment4/Enemies" index="5" instance=ExtResource("10_l5kak")]
+position = Vector2(1065, 137)
+HasBomb = true
+
+[node name="DroppingDouchebag7" parent="EnemySegment4/Enemies" index="6" instance=ExtResource("10_l5kak")]
+position = Vector2(1218, 164)
+HasBomb = true
+
+[node name="DroppingDouchebag8" parent="EnemySegment4/Enemies" index="7" instance=ExtResource("10_l5kak")]
+position = Vector2(1376, 125)
+HasBomb = true
+
+[node name="DroppingDouchebag9" parent="EnemySegment4/Enemies" index="8" instance=ExtResource("10_l5kak")]
+position = Vector2(1613, 143)
+HasBomb = true
+
+[editable path="ParallaxBackground"]
+[editable path="PlayerUpgradeEnabler"]
+[editable path="EnemySegment"]
+[editable path="EnemySegment/Enemies/DroppingDouchebag"]
+[editable path="EnemySegment/Enemies/DroppingDouchebag/DamageComponent"]
+[editable path="EnemySegment/Enemies/DroppingDouchebag2"]
+[editable path="EnemySegment/Enemies/DroppingDouchebag2/DamageComponent"]
+[editable path="EnemySegment/Enemies/DroppingDouchebag5"]
+[editable path="EnemySegment/Enemies/DroppingDouchebag5/DamageComponent"]
+[editable path="EnemySegment2"]
+[editable path="EnemySegment3"]
+[editable path="EnemySegment4"]

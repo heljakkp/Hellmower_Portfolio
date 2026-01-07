@@ -1,0 +1,9 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://dwolphmf3udn1"]
+
+[ext_resource type="Texture2D" uid="uid://ciex2ycou14hc" path="res://Art/Levels/flesh1_bw.png" id="1_42bdl"]
+
+[resource]
+texture = ExtResource("1_42bdl")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1, 0.745098, 0.745098, 1)

@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3 uid="uid://fnybgy3ldywe"]
+
+[ext_resource type="Script" uid="uid://bgqvfhkup8e2x" path="res://Code/Level/Level.cs" id="1_echjq"]
+[ext_resource type="PackedScene" uid="uid://bifd7kqwbegq" path="res://Scenes/Levels/LevelComponents/ParallaxBackground.tscn" id="2_etd3f"]
+[ext_resource type="Texture2D" uid="uid://bxpnw4vk2n27c" path="res://Art/Levels/BackgroundHell.png" id="3_d3u4r"]
+[ext_resource type="Texture2D" uid="uid://bbkyxhadomfi8" path="res://Art/Levels/GroundMeatGround.png" id="4_y1810"]
+[ext_resource type="PackedScene" uid="uid://cxshu05dnqleh" path="res://Scenes/Objects/Player/Player.tscn" id="7_4nh8f"]
+[ext_resource type="PackedScene" uid="uid://d3er6f025oe6j" path="res://Scenes/Objects/Player/camera.tscn" id="7_etd3f"]
+[ext_resource type="PackedScene" uid="uid://bvntohnmh8jt7" path="res://Scenes/Levels/LevelComponents/EnemySegment.tscn" id="10_y1810"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3u4r"]
+size = Vector2(20, 603)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_echjq")
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("2_etd3f")]
+
+[node name="ParallaxSky" parent="ParallaxBackground" index="0"]
+repeat_size = Vector2(960, 0)
+
+[node name="SkySprite" parent="ParallaxBackground/ParallaxSky" index="0"]
+position = Vector2(480, 180)
+texture = ExtResource("3_d3u4r")
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="GroundBody4" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(3200, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody4"]
+texture = ExtResource("4_y1810")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody4"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody5" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(4160, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody5"]
+texture = ExtResource("4_y1810")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody5"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody6" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(5120, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody6"]
+texture = ExtResource("4_y1810")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody6"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(320, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody"]
+texture = ExtResource("4_y1810")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody2" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(1280, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody2"]
+texture = ExtResource("4_y1810")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody2"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="GroundBody3" type="StaticBody2D" parent="Ground" groups=["Ground"]]
+position = Vector2(2240, 383)
+
+[node name="GroundSprite" type="Sprite2D" parent="Ground/GroundBody3"]
+texture = ExtResource("4_y1810")
+
+[node name="GroundCollider" type="CollisionPolygon2D" parent="Ground/GroundBody3"]
+polygon = PackedVector2Array(480, -91.5, 448, -84, 432, -86, 414, -83, 388, -73, 370, -73, 354, -75, 330, -67, 313, -67, 294, -75, 276, -76, 238, -70, 209, -72, 177, -73, 150, -70, 119, -76, 102, -83, 83, -87, 30, -77, 1, -79, -64, -84, -99, -87, -123, -88, -150, -78, -169, -78, -196, -87, -227, -83, -292, -68, -322, -65, -344, -72, -364, -75, -390, -74, -412, -78, -436, -92, -480, -91.5, -480, 91.5, 480, 91.5)
+
+[node name="PlayerSpawnPoint" type="Node2D" parent="."]
+position = Vector2(231, 234)
+
+[node name="Player" parent="." instance=ExtResource("7_4nh8f")]
+position = Vector2(616, 247)
+
+[node name="Camera" parent="." node_paths=PackedStringArray("Player") instance=ExtResource("7_etd3f")]
+position = Vector2(1364, 155)
+Player = NodePath("../Player")
+
+[node name="LevelClearedArea" type="Area2D" parent="."]
+position = Vector2(5519, 142)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelClearedArea"]
+position = Vector2(0, 108.5)
+shape = SubResource("RectangleShape2D_d3u4r")
+
+[node name="EnemySegment" parent="." instance=ExtResource("10_y1810")]
+position = Vector2(1808, -17)
+
+[editable path="ParallaxBackground"]
