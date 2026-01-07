@@ -16,17 +16,17 @@ The game was made with Godot 4.4.1 due to course requirements.
 # Personal contributions
 
 Programming:
-Player character (controls, attacks, upgrade system)
-Camera controller
-Enemies (behaviour, attacks)
-Level control (spawning enemies, tracking player progress, tracking player upgrades, resetting level etc)
+- Player character (controls, attacks, upgrade system)
+- Camera controller
+- Enemies (behaviour, attacks)
+- Level control (spawning enemies, tracking player progress, tracking player upgrades, resetting level etc)
 
 Game Design (All ideas were discussed and iterated with the team, but these were my main responsibility):
-Game concept design (choosing the arcade base game and the unique twist)
-Level design (placing enemies and designing the encounters, pacing etc.)
-Enemy design (Partially as I mostly designed the player attacks and enemy types to match the attacks, but the visual design was done by others)
-Player mechanics
-Directing the intro and exit animations (I created the animation based on the art assets created by artists)
+- Game concept design (choosing the arcade base game and the unique twist)
+- Level design (placing enemies and designing the encounters, pacing etc.)
+- Enemy design (Partially as I mostly designed the player attacks and enemy types to match the attacks, but the visual design was done by others)
+- Player mechanics
+- Directing the intro and exit animations (I created the animation based on the art assets created by artists)
 
 
 # Notable features:
