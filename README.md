@@ -40,9 +40,9 @@ Player weapons and abilities:
 - Upwards vomit-attack
 - Melee claw attack
 
-# Instructions for running the game:
-Option 1: Build version has been released here: [LINK TO RELEASE BUILD]
-Option 2: Download and build the project yourself using Godot.
+# Link to release version
+
+https://elsehellentertainment.itch.io/hellmower
 
 # Controls (available when the appropriate upgrade has been collected):
 Accelerate / Decelerate: D / A, Gamepad: L / R
